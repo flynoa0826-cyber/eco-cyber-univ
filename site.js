@@ -5,7 +5,7 @@ function q(n,r){return (r||document).querySelector('[data-n="'+n+'"]')}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 var ACT={hd:{'예비 신입생':'ADM-02','재학생':'MY-01','교직원':null,'동문':'LIF-11','방문객':'ABT-11','입학지원센터':'ADM-01','대학원':'EDU-02','ECU 포털':'MY-01','ENG':null,'로그인':'MEM-01','입학 지원':'APP-01'},sc:{'원서 접수':'APP-01','모집요강':'ADM-03','장학 제도':'ADM-07','샘플 강의':null,'입학 상담':'ADM-08','증명서 발급':'ACA-08','전자도서관':'LRN-05'},pb:{'대학 한눈에 보기':'ABT-01','입학 지원하기':'APP-01','전체 학과 보기':'EDU-01','학사일정 보기':'ACA-01','강의실 이용 안내':'LRN-01','학생활동 보기':'LIF-02','공지사항 보기':'PR-07'},qk:{'예비 신입생':'ADM-02','재학생':'MY-01','교직원':null,'동문':'LIF-11','등교하기':'MY-02'}};
 var tt,tm2;function toast(msg){if(!tt){tt=document.createElement('div');tt.id='toast';tt.setAttribute('role','status');document.body.appendChild(tt)}tt.innerHTML='<svg width="22" height="22" viewBox="0 -960 960 960"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z"/></svg><span></span>';tt.lastChild.textContent=msg||'해당 콘텐츠는 준비 중입니다.';void tt.offsetWidth;tt.classList.add('on');clearTimeout(tm2);tm2=setTimeout(function(){tt.classList.remove('on')},2000)}
-D.toast=toast;function go(f){if(f)location.href=(f==='index'?'index':f)+'.html';else toast()}
+D.toast=function(m){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat(['toast']);return}toast(m)};function go(f){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat([f||'toast']);return}if(f)location.href=(f==='index'?'index':f)+'.html';else toast()}
 function el(h){var t=document.createElement('div');t.innerHTML=h;return t.firstElementChild}
 var S=1,qfix=null;
 function fit(){var vw=document.documentElement.clientWidth;S=Math.min(1,vw/1920);W.style.transform=S<1?'scale('+S+')':'';document.documentElement.style.setProperty('--vw',(vw/S)+'px');document.body.style.height=S<1?(W.offsetHeight*S)+'px':'';if(qfix)qfix.style.transform='scale('+S+')';}
@@ -16,7 +16,7 @@ qa(':scope>div',root).forEach(function(sec,i){var cs=getComputedStyle(sec);if(cs
  if(cs.backgroundImage!=='none'||(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')){var b=document.createElement('div');b.className='bleed';b.style.background=cs.background;sec.style.background='none';sec.style.isolation='isolate';sec.insertBefore(b,sec.firstChild);}
  if(i===0)qa(':scope>*',sec).forEach(function(c){var s=getComputedStyle(c);if(s.position==='absolute'&&c.offsetWidth>=1900&&c.offsetLeft===0)c.classList.add('bleedx');});});
 // keep mascots with their own section so they do not drift when tab content changes height
-(function(){var secs=qa(':scope>div',root).filter(function(d){return getComputedStyle(d).position!=='absolute'});qa(':scope>*',root).forEach(function(c){var n=c.getAttribute('data-n')||'';if(n.indexOf('캐릭터')!==0)return;var cy=c.offsetTop+c.offsetHeight/2,host=null;secs.forEach(function(s){if(cy>=s.offsetTop&&cy<s.offsetTop+s.offsetHeight)host=s});if(!host)return;var t=c.offsetTop-host.offsetTop,l=c.offsetLeft-host.offsetLeft;host.appendChild(c);c.style.top=t+'px';c.style.left=l+'px';c.style.zIndex='3';c.style.pointerEvents='none'})})();
+(function(){var secs=qa(':scope>div',root).filter(function(d){return getComputedStyle(d).position!=='absolute'});qa(':scope>*',root).forEach(function(c){var n=c.getAttribute('data-n')||'';if(n.indexOf('캐릭터')!==0)return;var cy=c.offsetTop+c.offsetHeight/2,host=null;secs.forEach(function(s){if(cy>=s.offsetTop&&cy<s.offsetTop+s.offsetHeight)host=s});if(!host)return;var t=c.offsetTop-host.offsetTop,l=c.offsetLeft-host.offsetLeft;c.style.zIndex='3';c.style.pointerEvents='none';var put=function(){c.style.top=(host.offsetTop+t)+'px'};put();if(window.ResizeObserver){var ro=new ResizeObserver(put);secs.forEach(function(s){ro.observe(s)})}addEventListener('load',put)})})();
 // photo zoom
 function wraps(r){qa('div',r).forEach(function(d){var cs=getComputedStyle(d);if(cs.display!=='flex'||cs.flexDirection!=='row'||cs.flexWrap==='wrap'||d.children.length<3)return;var l=d.lastElementChild;if(l.offsetLeft+l.offsetWidth>d.clientWidth+40&&d.offsetWidth<=1200&&d.firstElementChild.offsetWidth===l.offsetWidth)d.style.flexWrap='wrap'})}
 function photos(r){wraps(r);qa('div',r).forEach(function(d){if(d.classList.contains('phw')||d.classList.contains('phi')||d.classList.contains('bleed')||d.classList.contains('hbg'))return;var bi=getComputedStyle(d).backgroundImage;if(bi.indexOf('url(')<0)return;var n=d.getAttribute('data-n')||'';if(d.offsetWidth>=1900||/^캐릭터|^이미지\/히어로|서브 비주얼/.test(n)||d.closest('#qfix'))return;
@@ -39,7 +39,7 @@ function photos(r){wraps(r);qa('div',r).forEach(function(d){if(d.classList.conta
   if(t.closest('[data-n="SNS"]')&&!t.children.length&&t.textContent.trim().length>1)return go('PR-08');});
 })();
 // quick menu follows
-(function(){var qm=q('퀵메뉴');if(!qm)return;qfix=document.createElement('div');qfix.id='qfix';document.body.appendChild(qfix);var cb=q('챗봇 버튼'),cl=q('챗봇 라벨');qfix.appendChild(qm);qm.style.right='0';qm.style.top='-300px';if(cb){qfix.appendChild(cb);cb.style.right='30px';cb.style.top='218px'}if(cl){qfix.appendChild(cl);cl.style.right='34px';cl.style.top='294px'}
+(function(){var qm=q('퀵메뉴');if(!qm)return;qfix=document.createElement('div');qfix.id='qfix';document.body.appendChild(qfix);var cb=q('챗봇 버튼'),cl=q('챗봇 라벨');qfix.appendChild(qm);qm.style.right='0';qm.style.top='-622px';if(cb){qfix.appendChild(cb);cb.style.right='30px';cb.style.top='-84px'}if(cl){qfix.appendChild(cl);cl.style.right='34px';cl.style.top='-8px'}var qpos=function(){var vh=innerHeight,base=(vh<880*S?16:32)+16*S,ft=qa(':scope>div',root).filter(function(d){return /ALL RIGHTS RESERVED/.test(d.textContent)}).pop(),b=base;if(ft){var ftop=ft.getBoundingClientRect().top;if(ftop<vh)b=Math.max(base,vh-ftop+24+16*S)}qfix.style.bottom=b+'px';var room=vh-b-622*S;qm.style.transition='opacity .2s';qm.style.opacity=room<8?'0':'1';qm.style.pointerEvents=room<8?'none':''};addEventListener('scroll',qpos,{passive:true});addEventListener('resize',qpos);addEventListener('load',qpos);setTimeout(qpos,0);
  var top=q('퀵/TOP',qm);if(top)top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});var go=q('퀵/등교하기',qm);if(go)go.addEventListener('click',function(){location.href='MY-02.html'});})();
 // header zone: logo, utility links, search, apply button
 function hdrs(){return qa('div',document).filter(function(d){return !d.children.length&&d.textContent.trim()==='환경사이버대학교'&&!d.closest('[data-n="푸터"]')&&d.getBoundingClientRect().top+scrollY<140*S+2})}
@@ -122,4 +122,33 @@ qa('[data-n="페이지 번호"]').forEach(function(pg){var nums=qa('[data-n^="�
  if(mv.l){mv.l.title='다음 10페이지';mv.l.addEventListener('click',function(){cur=Math.min(MAX,Math.floor((cur-1)/10)*10+11);draw()})}
  draw()});
 var DP=D.depts||{};qa('[data-n^="학과/"]').forEach(function(b){var n=b.getAttribute('data-n').slice(3);if(!(n in DP))return;b.classList.add('dpb');b.setAttribute('role','link');b.setAttribute('tabindex','0');b.addEventListener('click',function(){if(DP[n])location.href=DP[n]+'.html';else if(D.toast)D.toast()})});
+})();
+
+// ---- links for every button-like element, footer fixes
+(function(){var D=window.ECU||{},W=document.getElementById('wrap');if(!W)return;var root=W.firstElementChild,pid=document.body.getAttribute('data-pid')||'index';
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function nav(f){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat([f||'toast']);return}if(f==='back'){history.length>1?history.back():location.href='index.html';return}if(f)location.href=f+'.html';else if(D.toast)D.toast()}
+var ft=qa(':scope>div',root).filter(function(d){return /ALL RIGHTS RESERVED/.test(d.textContent)}).pop();
+if(ft)qa('div',ft).forEach(function(d){if(d.children.length)return;var x=d.textContent.trim();if(/^(YouTube|Instagram|Blog|Facebook)$/.test(x)){var p=d.parentElement;[d,p].forEach(function(e){e.style.width='auto';e.style.minWidth='0';e.style.overflow='visible';e.style.whiteSpace='nowrap';e.style.flexShrink='0'});if(p.parentElement)p.parentElement.style.flexWrap='wrap'}});
+var BTN={'입학 지원':'APP-01','원서 접수':'APP-01','원서 접수하기':'APP-01','지원하기':'APP-01','모집요강':'ADM-03','모집요강 보기':'ADM-03','입학 상담':'ADM-08','상담 신청':'ADM-08','채팅 상담':'ADM-08','기부 참여하기':'ABT-14','회원가입':'MEM-04','아이디 찾기':'MEM-02','비밀번호 재설정':'MEM-03','강의 듣기':'MY-03','수강신청':'MY-08','팔로우':'PR-08','검색':'COM-01','사이트맵':'COM-02','메인으로':'index','홈으로':'index','메인으로 이동':'index','목록':'back','목록으로':'back','이전 화면':'back','내 강의실':'MY-02','마이페이지':'MY-01','장학 신청':'MY-10','증명서 발급':'MY-11','등록금 납부':'MY-09','1:1 문의':'MY-13','로그인하기':'MEM-01','입학 지원하기':'APP-01','홍보 영상 보기':'PR-05','홍보 영상':'PR-05','학습 환경 살펴보기':'LRN-01','이전 화면으로':'back','취소':'back','성적 증명서 발급':'ACA-08'};
+var SC={'전자도서관':'LRN-05','대학원':'EDU-02','증명서 발급':'ACA-08','평생교육원':'EDU-03','입학지원센터':'APP-01','학습 플랫폼(LMS)':'LRN-01','학생 통합시스템':'MY-01'};
+var FT={'총장 인사말':'ABT-03','연혁':'ABT-05','조직도':'ABT-10','캠퍼스 안내':'ABT-11','모집요강':'ADM-03','전형 일정':'ADM-04','장학 제도':'ADM-07','입학 상담':'ADM-08','환경공학부':'EDU-01','기후에너지학부':'EDU-01','생태디자인학부':'EDU-01','지속가능사회학부':'EDU-01','학사일정':'ACA-01','수강 신청':'ACA-09','성적 · 졸업':'ACA-13','증명서 발급':'ACA-08','학습 플랫폼':'LRN-01','전자도서관':'LRN-05','원격 지원':'LRN-04','학습 코칭':'LRN-06','동아리':'LIF-08','봉사단':'LIF-05','지역 학습관':'ABT-13','학생 상담':'LRN-06','개인정보처리방침':'COM-04','사이트맵':'COM-02','찾아오시는 길':'ABT-11','YouTube':'PR-08','Instagram':'PR-08','Blog':'PR-08','Facebook':'PR-08','대학소개':'ABT-01','입학안내':'ADM-01','학부·학과':'EDU-01','학사안내':'ACA-01','학습지원':'LRN-01','대학생활':'LIF-01','이용약관':null,'이메일무단수집거부':null,'영상정보처리기기 운영방침':null};
+var SEC=[['ECU 뉴스','PR-02'],['연구','EDU-04'],['학부·학과','EDU-01'],['ECU 역사','ABT-05'],['온라인 캠퍼스','LRN-01'],['ECU 피플','PR-04'],['행사','ACA-01'],['ECU SNS','PR-08'],['공지','PR-07'],['Focus','PR-02']];
+var m=pid.match(/^(MEM|APP)-(\d+)$/),STEP=m?{p:m[1],n:+m[2],max:m[1]==='MEM'?8:7,min:m[1]==='MEM'?4:1}:null;
+if(ft)qa('div',ft).forEach(function(d){if(!d.children.length&&(d.textContent.trim() in FT))d.classList.add('ftl')});
+qa('[data-n^="바로가기/"]',root).forEach(function(c){if(!c.closest('#gnb'))c.classList.add('scard')});
+qa('[data-n="게시판 목록"] [data-n="행"]',root).forEach(function(r){r.classList.add('brow')});
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;setTimeout(function(){if(Date.now()-(D._h||0)<120)return;
+ if(t.closest('a[href],.lnb,#gnb,.pgb,.pga,.tbl,.tbc,.dpb,[data-n^="목차/"],[data-n="슬라이드 컨트롤"],#toast,.allnav'))return;
+ var sq=t.closest('.sqb');if(sq){if(!sq.classList.contains('add'))return;var hd=sq.closest('[data-n="섹션 제목"]')||sq.parentElement,tx=hd?hd.textContent.trim():'';for(var i=0;i<SEC.length;i++)if(tx.indexOf(SEC[i][0])===0)return nav(SEC[i][1]);return nav(null)}
+ var sc=t.closest('.scard');if(sc)return nav(SC[sc.getAttribute('data-n').slice(5)]||null);
+ var f=t.closest('.ftl');if(f)return nav(FT[f.textContent.trim()]);
+ var b=t.closest('[data-n^="버튼/"]');if(b){var lab=b.getAttribute('data-n').slice(3).trim(),x=b.textContent.trim();
+  if(STEP){if(/^(다음|다음 단계|동의하고 계속|인증 완료|가입하기|제출|결제하기|저장하고 다음|최종 제출)/.test(x)&&STEP.n<STEP.max)return nav(STEP.p+'-0'+(STEP.n+1));if(/^(이전|이전 단계)/.test(x)&&STEP.n>STEP.min)return nav(STEP.p+'-0'+(STEP.n-1))}
+  if(pid==='MEM-01'&&x==='로그인')return nav('MY-01');if(x==='로그인')return nav('MEM-01');
+  return nav(BTN[x]||BTN[lab]||null)}
+ if(t.closest('.brow'))return nav('PR-07-1');
+ var c=t.closest('[data-n^="카드/"],[data-n^="포커스/"],[data-n^="뉴스/"],[data-n^="피플/"]');if(c){if(/^PR-0[1245]$/.test(pid)||pid==='index')return nav('PR-07-1');return}
+ var ph=t.closest('[data-n^="사진 카드/"],[data-n^="파일/"],[data-n="질문"],[data-n^="학습관/"],[data-n^="단계/"],[data-n^="선택/"],[data-n^="체크/"],[data-n="체크박스"]');if(ph)return;
+},0)});
 })();
