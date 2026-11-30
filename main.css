@@ -527,3 +527,15 @@ a{transition:color .2s}[data-n="히어로"] [data-n="메뉴"] a:hover,[data-n="�
 #gnb [data-n="3단계"]>*:hover:has(>div)::after{display:none}
 #gnb>[data-n="헤더"]{width:max(var(--vw),1920px)!important;margin-left:calc((1920px - max(var(--vw),1920px))/2)!important}
 #gnb .pan{overflow:visible!important}
+.lnbbar{z-index:20}.lnb{overflow:visible!important}.lh{display:flex;align-self:stretch;align-items:center;transition:background .2s}.lh:hover{background:#14315A}
+.lc{width:260px;height:64px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.16);box-sizing:border-box;cursor:pointer}.lh{border-right:1px solid rgba(255,255,255,.16);border-left:1px solid rgba(255,255,255,.16)}
+.lt{text-decoration:none;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px 0 24px;color:#fff;font-size:16px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;transition:background .2s,color .2s}
+.lv{fill:currentColor;flex-shrink:0;transition:transform .25s}
+.lc:hover .lt{background:#14315A;color:#C8F560}.lc:hover .lv{transform:rotate(180deg)}
+.ld{display:none;position:absolute;left:0;top:64px;width:260px;margin:0;padding:8px 0;list-style:none;background:#fff;border:1px solid #E1E6E3;box-sizing:border-box;box-shadow:0 12px 24px rgba(11,31,58,.16);animation:fade .2s both}.lc:hover .ld{display:block}
+.ld a{display:flex;align-items:center;height:44px;padding:0 24px;font-size:15px;font-weight:500;letter-spacing:-.01em;color:#101820;text-decoration:none;cursor:pointer;white-space:nowrap}.ld a:hover{background:#F1F7F3;color:#007A43}.ld a.cur{color:#007A43;font-weight:700}
+.ls{flex:1}.ltool{cursor:pointer;align-self:center}
+#toast{position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);display:flex;align-items:center;gap:10px;padding:14px 26px 14px 22px;border-radius:8px;background:#0B1F3A;color:#fff;font-size:15px;font-weight:500;letter-spacing:-.01em;box-shadow:0 10px 24px rgba(11,31,58,.28);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast svg{fill:#C8F560;flex-shrink:0}
+.clk{cursor:pointer}[data-n="유틸 메뉴"] div:not(:has(*)),#gnb [data-n="제목"],#gnb [data-n^="버튼/"],#gnb [data-n^="바로가기/"]{cursor:pointer}
+.utl{cursor:pointer;transition:color .2s}.utl:hover{color:#C8F560!important;text-decoration:underline;text-underline-offset:4px}
