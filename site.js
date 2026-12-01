@@ -152,3 +152,5 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
  var ph=t.closest('[data-n^="사진 카드/"],[data-n^="파일/"],[data-n="질문"],[data-n^="학습관/"],[data-n^="단계/"],[data-n^="선택/"],[data-n^="체크/"],[data-n="체크박스"]');if(ph)return;
 },0)});
 })();
+
+(function(){Array.prototype.forEach.call(document.querySelectorAll('[data-n^="버튼/"]'),function(b){var c=getComputedStyle(b);if(c.backgroundColor==='rgb(255, 255, 255)'&&parseFloat(c.borderTopWidth)>0&&c.borderTopColor==='rgb(11, 31, 58)')b.classList.add('bol')})})();
