@@ -154,3 +154,19 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 })();
 
 (function(){Array.prototype.forEach.call(document.querySelectorAll('[data-n^="버튼/"]'),function(b){var c=getComputedStyle(b);if(c.backgroundColor==='rgb(255, 255, 255)'&&parseFloat(c.borderTopWidth)>0&&c.borderTopColor==='rgb(11, 31, 58)')b.classList.add('bol')})})();
+
+// ---- real behaviour for things that look clickable (state tabs, choices, checks, questions)
+(function(){var D=window.ECU||{},W=document.getElementById('wrap');if(!W)return;var pid=document.body.getAttribute('data-pid')||'index';
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+if(/^PR-0[1245]$/.test(pid)||pid==='index')qa('[data-n^="카드/"]').forEach(function(c){if(!c.closest('#gnb'))c.classList.add('lcard')});
+function isAct(t){var c=getComputedStyle(t),bg=c.backgroundColor;if(c.borderTopColor==='rgb(0, 168, 90)'&&parseFloat(c.borderTopWidth)>0)return true;if(bg!=='rgba(0, 0, 0, 0)'&&bg!=='rgb(255, 255, 255)')return true;if(c.borderBottomColor==='rgb(16, 24, 32)'&&parseFloat(c.borderBottomWidth)>0)return true;return false}
+function groups(sel){var m=[],ps=[];qa(sel,W).forEach(function(t){if(t.closest('#gnb')||t.classList.contains('tbl')||t.classList.contains('tbc'))return;var p=t.parentElement,i=ps.indexOf(p);if(i<0){ps.push(p);m.push([]);i=ps.length-1}m[i].push(t)});return m}
+function wire(items){if(items.length<2)return;var cnt={};items.forEach(function(t){cnt[t.className]=(cnt[t.className]||0)+1});var act=items.filter(function(t){return cnt[t.className]===1});act=act.length===1?act[0]:items.filter(isAct)[0];if(!act)return;var norm=items.filter(function(t){return t!==act})[0];
+ var inner=function(t){return t.firstElementChild};var A=[act.className,inner(act)?inner(act).className:''],N=[norm.className,inner(norm)?inner(norm).className:''];
+ items.forEach(function(t){t.style.cursor='pointer';t.addEventListener('click',function(){D._h=Date.now();var x=t.textContent.trim(),GO={'아이디 찾기':'MEM-02','비밀번호 재설정':'MEM-03'};if(GO[x]&&GO[x]!==pid){if(window.__dry){D._log=(D._log||[]).concat([GO[x]]);return}location.href=GO[x]+'.html';return}
+  items.forEach(function(o){o.className=N[0];if(inner(o))inner(o).className=N[1]});t.className=A[0];if(inner(t))inner(t).className=A[1]})})}
+groups('[data-n^="탭/"]').forEach(wire);groups('[data-n^="선택/"]').forEach(wire);
+qa('[data-n^="체크/"]',W).forEach(function(c){c.addEventListener('click',function(){D._h=Date.now();c.classList.toggle('unchk')})});
+qa('[data-n="질문"]',W).forEach(function(q){var a=q.nextElementSibling,has=a&&a.getAttribute('data-n')==='답변';if(!has)q.classList.add('shut');q.addEventListener('click',function(){D._h=Date.now();if(has){a.classList.toggle('hide');q.classList.toggle('shut')}else if(D.toast)D.toast('답변을 준비하고 있습니다.')})});
+qa('[data-n="연도"] .sqb',W).forEach(function(b){b.addEventListener('click',function(){if(D.toast)D.toast()})});
+})();
