@@ -96,8 +96,9 @@ function mascots(){var M=[['캐릭터/정장','학부·학과'],['캐릭터/학�
   list.forEach(function(x){x.style.top=(x.offsetTop+d)+'px'})})}
 function unclip(){qa('div',root).forEach(function(d){if(d.children.length)return;var cs=getComputedStyle(d);if(cs.whiteSpace!=='nowrap'||cs.textOverflow==='ellipsis')return;if(d.closest('.mscroll'))return;var p=d.parentElement;if(!p)return;var ps=getComputedStyle(p),pr=p.getBoundingClientRect(),r=d.getBoundingClientRect();
  if(r.right>pr.right-parseFloat(ps.paddingRight)+1||d.scrollWidth>d.clientWidth+1){d.style.whiteSpace='normal';d.style.wordBreak='keep-all';d.style.minWidth='0';d.style.flexShrink='1'}})}
+function layer(){qa('div',root).forEach(function(p){var ks=p.children,abs=false;for(var i=0;i<ks.length;i++){var cs=getComputedStyle(ks[i]);if(cs.position==='absolute'){abs=true;continue}if(abs&&cs.position==='static')ks[i].style.position='relative'}})}
 function settle(){unclip();mascots()}
-function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();mascots()});}
+function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();mascots()});}
 function check(){if(MQ.matches)build();else closeMenu()}
 if(MQ.addEventListener)MQ.addEventListener('change',check);else if(MQ.addListener)MQ.addListener(check);
 check();
