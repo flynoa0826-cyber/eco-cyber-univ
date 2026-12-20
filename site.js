@@ -112,14 +112,14 @@ if(pid){ul();addEventListener('load',ul)}
 
 // ---- pagination and department buttons
 (function(){var D=window.ECU||{};function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-qa('[data-n="페이지 번호"]').forEach(function(pg){var nums=qa('[data-n^="번호/"]',pg),mv={f:pg.querySelector('[data-n="이동/처음"]'),p:pg.querySelector('[data-n="이동/이전"]'),n:pg.querySelector('[data-n="이동/다음"]'),l:pg.querySelector('[data-n="이동/끝"]')};if(nums.length<2)return;var on=nums[0].className,off=nums[1].className,ont=nums[0].firstElementChild.className,offt=nums[1].firstElementChild.className,cur=1,MAX=30;
- function draw(){var base=Math.floor((cur-1)/10)*10;nums.forEach(function(b,i){var v=base+i+1;b.firstElementChild.textContent=v;var s=v===cur;b.className=s?on:off;b.firstElementChild.className=s?ont:offt;b.classList.add('pgb');b.setAttribute('aria-current',s?'page':'false');b.style.visibility=v>MAX?'hidden':''});
-  [['f',cur<=10],['p',cur<=1],['n',cur>=MAX],['l',base+10>=MAX]].forEach(function(x){var e=mv[x[0]];if(!e)return;e.classList.add('pgb');e.style.opacity=x[1]?.4:1;e.style.pointerEvents=x[1]?'none':'';e.setAttribute('aria-disabled',x[1]?'true':'false')})}
+qa('[data-n="페이지 번호"]').forEach(function(pg){if(pg.closest('#mwrap'))return;qa('[data-n^="번호/"]',pg).slice(5).forEach(function(x){x.remove()});var nums=qa('[data-n^="번호/"]',pg),mv={f:pg.querySelector('[data-n="이동/처음"]'),p:pg.querySelector('[data-n="이동/이전"]'),n:pg.querySelector('[data-n="이동/다음"]'),l:pg.querySelector('[data-n="이동/끝"]')};if(nums.length<2)return;var on=nums[0].className,off=nums[1].className,ont=nums[0].firstElementChild.className,offt=nums[1].firstElementChild.className,cur=1,MAX=30;
+ function draw(){var base=Math.floor((cur-1)/5)*5;nums.forEach(function(b,i){var v=base+i+1;b.firstElementChild.textContent=v;var s=v===cur;b.className=s?on:off;b.firstElementChild.className=s?ont:offt;b.classList.add('pgb');b.setAttribute('aria-current',s?'page':'false');b.style.visibility=v>MAX?'hidden':''});
+  [['f',cur<=5],['p',cur<=1],['n',cur>=MAX],['l',base+5>=MAX]].forEach(function(x){var e=mv[x[0]];if(!e)return;e.classList.add('pgb');e.style.opacity=x[1]?.4:1;e.style.pointerEvents=x[1]?'none':'';e.setAttribute('aria-disabled',x[1]?'true':'false')})}
  nums.forEach(function(b,i){b.setAttribute('role','button');b.setAttribute('tabindex','0');b.addEventListener('click',function(){cur=+b.firstElementChild.textContent;draw()})});
- if(mv.f){mv.f.title='이전 10페이지';mv.f.addEventListener('click',function(){cur=Math.max(1,Math.floor((cur-1)/10)*10-9);draw()})}
+ if(mv.f){mv.f.title='이전 5페이지';mv.f.addEventListener('click',function(){cur=Math.max(1,Math.floor((cur-1)/5)*5-4);draw()})}
  if(mv.p){mv.p.title='이전 페이지';mv.p.addEventListener('click',function(){cur=Math.max(1,cur-1);draw()})}
  if(mv.n){mv.n.title='다음 페이지';mv.n.addEventListener('click',function(){cur=Math.min(MAX,cur+1);draw()})}
- if(mv.l){mv.l.title='다음 10페이지';mv.l.addEventListener('click',function(){cur=Math.min(MAX,Math.floor((cur-1)/10)*10+11);draw()})}
+ if(mv.l){mv.l.title='다음 5페이지';mv.l.addEventListener('click',function(){cur=Math.min(MAX,Math.floor((cur-1)/5)*5+6);draw()})}
  draw()});
 var DP=D.depts||{};qa('[data-n^="학과/"]').forEach(function(b){var n=b.getAttribute('data-n').slice(3);if(!(n in DP))return;b.classList.add('dpb');b.setAttribute('role','link');b.setAttribute('tabindex','0');b.addEventListener('click',function(){if(DP[n])location.href=DP[n]+'.html';else if(D.toast)D.toast()})});
 })();
