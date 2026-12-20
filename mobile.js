@@ -20,7 +20,7 @@ function buildMenu(){
  dim=document.createElement('div');dim.className='mm-dim';document.body.appendChild(dim);
  menu=document.createElement('nav');menu.className='mmenu';menu.setAttribute('aria-label','전체 메뉴');
  var logo=q('[data-n="M/헤더"] [data-n="로고"] img',root)||q('[data-n="로고"] img',root);
- var h='<div class="mm-top"><a class="lg" href="index.html" aria-label="환경사이버대학교 메인"><img src="svg/7v90tg_2004.svg" alt="환경사이버대학교" style="width:auto;height:34px"></a><button class="mm-x" type="button" aria-label="메뉴 닫기"><svg width="24" height="24" viewBox="0 -960 960 960" fill="#101820"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>';
+ var h='<div class="mm-top"><a class="lg" href="index.html" aria-label="환경사이버대학교 메인"><img src="svg/7v90tg_2004.svg" alt="" style="width:30px;height:30px;object-fit:cover;object-position:left center">환경사이버대학교</a><button class="mm-x" type="button" aria-label="메뉴 닫기"><svg width="24" height="24" viewBox="0 -960 960 960" fill="#101820"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></svg></button></div>';
  h+='<div class="mm-mem"><a class="ln" href="MEM-01.html">로그인<svg width="20" height="20" viewBox="0 -960 960 960" fill="#0B1F3A"><path d="M480-120v-80h280v-560H480v-80h280q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H480Zm-80-160-55-58 102-102H120v-80h327L345-622l55-58 200 200-200 200Z"/></svg></a><a class="gr" href="APP-01.html">입학 지원<svg width="20" height="20" viewBox="0 -960 960 960" fill="#fff"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></div>';
  h+='<div class="mm-body"><div class="mm-d1">';nav.forEach(function(c,i){h+='<button type="button" data-i="'+i+'">'+c[0]+'</button>'});h+='</div><div class="mm-d2"></div></div>';
  h+='<div class="mm-chips">';CHIP.forEach(function(c){h+='<a href="'+(c[1]?c[1]+'.html':'#')+'"'+(c[2]?' class="hot"':'')+(c[1]?'':' data-toast="1"')+'>'+c[0]+'</a>'});h+='</div>';
@@ -51,7 +51,7 @@ function wireBar(){var bar=q('[data-n="M/위치 바"]',root);if(!bar)return;var 
 }
 
 // ---------- horizontal scroll lists + indicators
-function wireScroll(){
+var scrolled=false;function wireScroll(){if(scrolled)return;scrolled=true;
  qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||!el.children.length)return;if(el.scrollWidth<=el.clientWidth+4)return;if(el.getBoundingClientRect().width>root.getBoundingClientRect().width+1)return;
   el.classList.add('mscroll');var n=el.getAttribute('data-n')||'';if(n==='카드'||/사진|갤러리|그리드/.test(n))el.classList.add('msnap')});
  qa('[data-n="M/스크롤 인디케이터"]',root).forEach(function(ind){var sc=ind.previousElementSibling;if(!sc||!sc.classList.contains('mscroll'))return;var th=ind.firstElementChild;if(!th)return;
@@ -97,7 +97,7 @@ function mascots(){var M=[['캐릭터/정장','학부·학과'],['캐릭터/학�
 function unclip(){qa('div',root).forEach(function(d){if(d.children.length)return;var cs=getComputedStyle(d);if(cs.whiteSpace!=='nowrap'||cs.textOverflow==='ellipsis')return;if(d.closest('.mscroll'))return;var p=d.parentElement;if(!p)return;var ps=getComputedStyle(p),pr=p.getBoundingClientRect(),r=d.getBoundingClientRect();
  if(r.right>pr.right-parseFloat(ps.paddingRight)+1||d.scrollWidth>d.clientWidth+1){d.style.whiteSpace='normal';d.style.wordBreak='keep-all';d.style.minWidth='0';d.style.flexShrink='1'}})}
 function layer(){qa('div',root).forEach(function(p){var ks=p.children,abs=false;for(var i=0;i<ks.length;i++){var cs=getComputedStyle(ks[i]);if(cs.position==='absolute'){abs=true;continue}if(abs&&cs.position==='static')ks[i].style.position='relative'}})}
-function settle(){unclip();mascots()}
+function settle(){unclip();wireScroll();mascots()}
 function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();mascots()});}
 function check(){if(MQ.matches)build();else closeMenu()}
 if(MQ.addEventListener)MQ.addEventListener('change',check);else if(MQ.addListener)MQ.addListener(check);
