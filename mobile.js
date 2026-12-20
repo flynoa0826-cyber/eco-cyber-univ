@@ -42,7 +42,7 @@ var drop=null;
 function closeDrop(){if(drop){drop.remove();drop=null}}
 function wireBar(){var bar=q('[data-n="M/위치 바"]',root);if(!bar)return;var lcs=qa('.lnb .lc');
  var cells=[q('[data-n="메뉴/1뎁스"]',bar),q('[data-n="메뉴/2뎁스"]',bar),q('[data-n="메뉴/3뎁스"]',bar)];
- var path=q('[data-n="경로"]',bar);if(path){path.classList.add('mpath');var toEnd=function(){path.scrollLeft=path.scrollWidth};toEnd();setTimeout(toEnd,300);addEventListener('load',toEnd)}
+ var path=q('[data-n="경로"]',bar);if(path){path.classList.add('mpath');var fadeP=function(){path.classList.toggle('mfl',path.scrollLeft>2);path.classList.toggle('mfr',path.scrollLeft<path.scrollWidth-path.clientWidth-2)};var toEnd=function(){path.scrollLeft=path.scrollWidth;fadeP()};path.addEventListener('scroll',fadeP,{passive:true});toEnd();setTimeout(toEnd,300);addEventListener('load',toEnd)}
  cells.forEach(function(c,k){if(!c)return;var src=k===0?null:lcs[lcs.length-3+k];c.addEventListener('click',function(){hold();var was=drop&&drop._k===k;closeDrop();if(was)return;
   var ul=document.createElement('ul');ul.className='mdrop';ul._k=k;
   if(k===0){(D.nav||[]).forEach(function(m){var li=document.createElement('li'),a=document.createElement('a');a.href=m[1]+'.html';a.textContent=m[0];li.appendChild(a);ul.appendChild(li)})}
