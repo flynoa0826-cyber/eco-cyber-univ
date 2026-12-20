@@ -3,6 +3,17 @@ var D=window.ECU=window.ECU||{},MQ=window.matchMedia('(max-width:767px)'),box=do
 if(!box||!tpl)return;
 var pid=document.body.getAttribute('data-pid')||'index',root=null,Z=1,built=false;
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+function wirePg(root){qa('[data-n="페이지 번호"]',root).forEach(function(pg){if(pg._pg)return;pg._pg=1;var nums=qa('[data-n^="번호/"]',pg),G=nums.length,mv={f:pg.querySelector('[data-n="이동/처음"]'),p:pg.querySelector('[data-n="이동/이전"]'),n:pg.querySelector('[data-n="이동/다음"]'),l:pg.querySelector('[data-n="이동/끝"]')};if(G<2)return;
+ var on=nums[0].className,off=nums[1].className,ont=nums[0].firstElementChild?nums[0].firstElementChild.className:'',offt=nums[1].firstElementChild?nums[1].firstElementChild.className:'',cur=1,MAX=30;
+ function draw(){var base=Math.floor((cur-1)/G)*G;nums.forEach(function(b,i){var v=base+i+1,t=b.firstElementChild||b;t.textContent=v;var s=v===cur;b.className=s?on:off;if(b.firstElementChild)b.firstElementChild.className=s?ont:offt;b.style.cursor='pointer';b.setAttribute('role','button');b.setAttribute('aria-current',s?'page':'false');b.style.visibility=v>MAX?'hidden':''});
+  [['f',cur<=G],['p',cur<=1],['n',cur>=MAX],['l',base+G>=MAX]].forEach(function(x){var e=mv[x[0]];if(!e)return;e.style.cursor='pointer';e.setAttribute('role','button');e.style.opacity=x[1]?.4:1;e.style.pointerEvents=x[1]?'none':'';e.setAttribute('aria-disabled',x[1]?'true':'false')})}
+ nums.forEach(function(b){b.addEventListener('click',function(){cur=+(b.firstElementChild||b).textContent;draw()})});
+ if(mv.f)mv.f.addEventListener('click',function(){cur=Math.max(1,Math.floor((cur-1)/G)*G-G+1);draw()});
+ if(mv.p)mv.p.addEventListener('click',function(){cur=Math.max(1,cur-1);draw()});
+ if(mv.n)mv.n.addEventListener('click',function(){cur=Math.min(MAX,cur+1);draw()});
+ if(mv.l)mv.l.addEventListener('click',function(){cur=Math.min(MAX,Math.floor((cur-1)/G)*G+G+1);draw()});
+ draw()})}
 function q(s,r){return (r||document).querySelector(s)}
 function hold(){D._h=Date.now()}
 function go(f){hold();if(window.__dry){D._log=(D._log||[]).concat([f||'toast']);return}if(f==='back'){history.length>1?history.back():location.href='index.html';return}if(f)location.href=(f==='index'?'index':f)+'.html';else if(D.toast)D.toast()}
@@ -56,7 +67,7 @@ function wireBar(){var bar=q('[data-n="M/위치 바"]',root);if(!bar)return;var 
 // ---------- horizontal scroll lists + indicators
 var scrolled=false;function wireScroll(){if(scrolled)return;scrolled=true;
  qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||cs.overflow!=='hidden'||cs.flexWrap==='wrap')return;var n=el.getAttribute('data-n')||'';if(!/목차|탭|분류|칩|카드|가로 스크롤|필터/.test(n))return;for(var i=0;i<el.children.length;i++){var k=el.children[i];if(parseFloat(getComputedStyle(k).flexGrow)===0)k.style.flexShrink='0'}});
- qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||!el.children.length)return;if(el.scrollWidth<=el.clientWidth+4)return;if(el.getBoundingClientRect().width>root.getBoundingClientRect().width+1)return;
+ qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||!el.children.length)return;if(el.scrollWidth<=el.clientWidth+4)return;if(el.closest('[data-n="표"]'))return;if(el.getBoundingClientRect().width>root.getBoundingClientRect().width+1)return;
   el.classList.add('mscroll');var n=el.getAttribute('data-n')||'';if(n==='카드'||/사진|갤러리|그리드/.test(n))el.classList.add('msnap')});
  qa('[data-n="M/스크롤 인디케이터"]',root).forEach(function(ind){var sc=ind.previousElementSibling;if(!sc||!sc.classList.contains('mscroll'))return;var th=ind.firstElementChild;if(!th)return;
   function up(){var r=sc.clientWidth/sc.scrollWidth;th.style.width=(r*100)+'%';var max=sc.scrollWidth-sc.clientWidth,p=max>0?sc.scrollLeft/max:0;th.style.transform='translateX('+((1-r)/r*p*100)+'%)'}
@@ -103,7 +114,7 @@ function unclip(){qa('div',root).forEach(function(d){if(d.children.length)return
 function layer(){qa('div',root).forEach(function(p){var ks=p.children,abs=false;for(var i=0;i<ks.length;i++){var cs=getComputedStyle(ks[i]);if(cs.position==='absolute'){abs=true;continue}if(abs&&cs.position==='static')ks[i].style.position='relative'}})}
 function settle(){unclip();wireScroll();mascots()}
 function floatOut(){var fl=q('[data-n="M/플로팅 버튼"]',box);if(!fl)return;var hb=document.getElementById('mfloat');if(!hb){hb=document.createElement('div');hb.id='mfloat';box.appendChild(hb)}if(fl.parentElement!==hb)hb.appendChild(fl);fl.style.transformOrigin='100% 100%';fl.style.transform='scale('+Z+')';fl.style.right=(16*Z)+'px';fl.style.bottom=(16*Z)+'px'}
-function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();floatOut();D.mroot=root;if(D.onM)D.onM();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();floatOut();mascots()});}
+function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();floatOut();D.mroot=root;wirePg(root);if(!document.getElementById('mmain')&&!/index/.test(location.pathname)&&location.pathname.slice(-1)!=='/')qa('[data-n^="학과/"]',root).forEach(function(b){var n=b.getAttribute('data-n').slice(3),DP=D.depts||{};if(b._mk||!(n in DP))return;b._mk=1;b.style.cursor='pointer';b.setAttribute('role','link');b.addEventListener('click',function(e){e.stopPropagation();hold();if(DP[n])go(DP[n]);else if(D.toast)D.toast()})});qa('[data-n^="바로가기/"]',root).forEach(function(c){if(!c._mk&&!c.closest('[data-n="M/푸터"]')){c.classList.add('scard');c.style.cursor='pointer'}});if(D.onM)D.onM();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();floatOut();mascots()});}
 function check(){if(MQ.matches)build();else closeMenu()}
 if(MQ.addEventListener)MQ.addEventListener('change',check);else if(MQ.addListener)MQ.addListener(check);
 check();

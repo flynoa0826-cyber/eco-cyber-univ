@@ -27,7 +27,13 @@ function Region(m,p){if(!m||!p)return null;var P=leaves(p),M=leaves(m),byT={},us
 // arrows drawn as one picture: left half goes back, right half forward
 function arrows(img,fn){if(!img||img._mk)return;img._mk=1;img.classList.add('mclk');img.setAttribute('role','button');img.setAttribute('aria-label','이전 · 다음');
  img.addEventListener('click',function(e){e.stopPropagation();hold();var r=img.getBoundingClientRect();fn(e.clientX<r.left+r.width/2?-1:1)})}
-function tabOn(sec,el){var ts=qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec),tt=q('[data-n="섹션 제목"] [data-n="타이틀"]',sec),tc=tt?qa('div',tt).filter(function(x){return !x.children.length&&N(x.textContent)})[0]:null,col=tc?getComputedStyle(tc).color:'';ts.forEach(function(t){var d=t.firstElementChild||t;if(t===el){d.style.color=col;d.style.fontWeight='700';d.style.textDecoration='underline';d.style.textUnderlineOffset='6px';d.style.textDecorationThickness='2px'}else{d.style.color='';d.style.fontWeight='';d.style.textDecoration=''}})}
+function tabOn(sec,el){var ts=qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec),tt=q('[data-n="섹션 제목"] [data-n="타이틀"]',sec);if(!tt||!ts.length)return;var tc=qa('div',tt).filter(function(x){return !x.children.length&&N(x.textContent)})[0],pt=q('[data-n="포인트"]',tt);if(!tc)return;
+ var lf=function(t){return t.firstElementChild&&!t.firstElementChild.children.length?t.firstElementChild:t};
+ if(!sec._tb){var a=getComputedStyle(tc),b=getComputedStyle(lf(ts[0]));sec._tb={tc:a.color,ts:a.fontSize,gc:b.color,gs:b.fontSize}}var S=sec._tb;
+ qa('.mtpt',sec).forEach(function(x){x.remove()});
+ if(!el){tc.style.color='';tc.style.fontSize='';if(pt)pt.style.visibility='';ts.forEach(function(t){var d=lf(t);d.style.color='';d.style.fontSize='';t.removeAttribute('aria-selected')});return}
+ tc.style.color=S.gc;tc.style.fontSize=S.gs;if(pt)pt.style.visibility='hidden';
+ ts.forEach(function(t){var d=lf(t);if(t===el){d.style.color=S.tc;d.style.fontSize=S.ts;t.setAttribute('aria-selected','true');if(pt){var c=pt.cloneNode(true);c.classList.add('mtpt');c.style.visibility='';t.style.display='flex';t.style.alignItems='flex-start';t.style.gap='4px';t.insertBefore(c,t.firstChild)}}else{d.style.color='';d.style.fontSize='';t.removeAttribute('aria-selected')}})}
 function labelOf(t,stop){for(var k=0;k<4&&t&&t!==stop;k++,t=t.parentElement){var x=N(t.textContent);if(x)return x}return ''}
 
 function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getElementById('wrap');if(!W)return;
@@ -77,9 +83,15 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   var all=M('전체 학과 보기',sec);if(all)clk(all,function(){go('EDU-01')});
   var LK={'교육과정':'EDU-08','교수진':'EDU-09','졸업후진로':'EDU-11'};qa('[data-n^="링크/"]',sec).forEach(function(l){clk(l,function(){go(LK[N(l.textContent)]||'EDU-07')})})})();
 
- // ---- history
- (function(){var sec=M('ECU 역사'),ps=P('ECU 역사');if(!sec||!ps)return;var HG={'연혁':'ABT-05','기록관':'ABT-06'};
-  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l in HG)go(HG[l])})});
+ // ---- history: same as PC, 연혁 / 기록관 change the content in place
+ (function(){var sec=M('ECU 역사');if(!sec)return;var body=q('[data-n="내용"]',sec),arc=null;
+  function archive(){if(arc)return arc;var f=frag('hist3');if(!f)return null;arc=document.createElement('div');arc.setAttribute('data-n','기록관');arc.style.cssText='display:grid;grid-template-columns:1fr 1fr;column-gap:13px;row-gap:24px;width:100%';
+   qa('[data-n^="기록/"]',f).forEach(function(r){var ph=q('[data-n="사진"]',r),L=leaves(r),c=document.createElement('div');c.setAttribute('data-n',dn(r));c.style.cssText='display:flex;flex-direction:column;gap:10px;min-width:0';
+    var im=document.createElement('div');im.setAttribute('data-n','사진');im.style.cssText='height:110px;border-radius:8px;background:'+(ph?getComputedStyle(ph).backgroundImage:'#dde3df')+' center/cover no-repeat';c.appendChild(im);
+    var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:2px';var y=document.createElement('div');y.textContent=L[0]?L[0].textContent.trim():'';y.style.cssText='font-size:13px;font-weight:700;color:#008545;line-height:1.4';var t=document.createElement('div');t.textContent=L[1]?L[1].textContent.trim():'';t.style.cssText='font-size:14px;font-weight:500;color:#101820;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all';d.appendChild(y);d.appendChild(t);c.appendChild(d);arc.appendChild(c)});
+   f.remove();body.parentElement.insertBefore(arc,body.nextSibling);arc.style.display='none';return arc}
+  function show(k,el){var a=k==='arc'?archive():arc;if(body)body.style.display=k==='arc'?'none':'';if(a)a.style.display=k==='arc'?'grid':'none';tabOn(sec,el);fade(k==='arc'&&a?a:body)}
+  qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='기록관')show('arc',e);else if(l==='연혁')show('tl',e);else show('tl',null)})});
   var LK={'연혁전체보기':'ABT-05','역대총장':'ABT-03','대학상징':'ABT-09','사진으로보는25년':'PR-06'};qa('[data-n^="링크/"]',sec).forEach(function(l){clk(l,function(){go(LK[N(l.textContent)]||'ABT-05')})});
   qa('[data-n="링크"]',sec).forEach(function(l){if(!l.closest('[data-n="연혁"]')&&!q('[data-n^="링크/"]',l))clk(l,function(){go('ABT-06')})})})();
 

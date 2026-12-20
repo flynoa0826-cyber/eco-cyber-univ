@@ -170,3 +170,25 @@ qa('[data-n^="체크/"]',W).forEach(function(c){c.addEventListener('click',funct
 qa('[data-n="질문"]',W).forEach(function(q){var a=q.nextElementSibling,has=a&&a.getAttribute('data-n')==='답변';if(!has)q.classList.add('shut');q.addEventListener('click',function(){D._h=Date.now();if(has){a.classList.toggle('hide');q.classList.toggle('shut')}else if(D.toast)D.toast('답변을 준비하고 있습니다.')})});
 qa('[data-n="연도"] .sqb',W).forEach(function(b){b.addEventListener('click',function(){if(D.toast)D.toast()})});
 })();
+
+// ---- main page (PC): the same links the mobile main page has, so both behave alike
+(function(){var D=window.ECU||{},W=document.getElementById('wrap');if(!W)return;var pid=document.body.getAttribute('data-pid')||'index';if(pid!=='index')return;var root=W.firstElementChild;
+function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function q(s,r){return (r||document).querySelector(s)}
+function N(s){return (s||'').replace(/[\u2060\s]+/g,'')}
+function go(f){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat([f||'toast']);return}if(f)location.href=f+'.html';else if(D.toast)D.toast()}
+function on(sel,r,fn){r.addEventListener('click',function(e){var t=e.target.closest(sel);if(!t||!r.contains(t))return;if(e.target.closest('.sqb,[data-n^="탭/"],[data-n="섹션 제목"]'))return;D._h=Date.now();fn(t,e)})}
+function S(n){return q('[data-n="'+n+'"]',root)}
+function cur(sel){qa(sel,root).forEach(function(e){e.style.cursor='pointer'})}
+var nw=S('뉴스·공지');if(nw){on('[data-n^="공지/"]',nw,function(){go('PR-07-1')});on('[data-n^="일정/"]',nw,function(){go('ACA-01')})}
+var rs=S('연구·교육 성과');if(rs)on('[data-n="대표 연구"],[data-n="성과/1"],[data-n="성과/2"]',rs,function(){go('EDU-04')});
+var dp=S('학부·학과');if(dp)on('[data-n="전체 학과 보기"]',dp,function(){go('EDU-01')});
+var oc=S('온라인 캠퍼스');if(oc){var st='__0',GO={'__0':['LRN-01','LRN-06','ADM-07'],'oc2':['LRN-06','LRN-04','LRN-05'],'oc3':['LRN-07','MY-04','LRN-07']},MAP={'온라인캠퍼스':'__0','학습지원':'oc2','모바일앱':'oc3'};
+ oc.addEventListener('click',function(e){var t=e.target.closest('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"],[data-n="섹션 제목"] [data-n="선택 탭"]');if(t){var l=N(t.textContent);if(l in MAP)st=MAP[l]}},true);
+ on('[data-n^="특징/"]',oc,function(t){var fs=qa('[data-n^="특징/"]',oc);go((GO[st]||GO.__0)[fs.indexOf(t)]||'LRN-01')});on('[data-n="학습 현황 카드"]',oc,function(){go('MY-03')})}
+on('[data-n^="행사/"]',root,function(t){go(/입학설명회/.test(N(t.textContent))?'ADM-09':'LIF-09')});
+var sn=S('SNS');if(sn){var yt=q('[data-n="유튜브"]',sn),ig=q('[data-n="인스타그램"]',sn);
+ qa('[data-n^="탭/"]',sn).forEach(function(t){t.style.cursor='pointer';t.addEventListener('click',function(e){e.stopPropagation();D._h=Date.now();var l=N(t.textContent),el=l==='유튜브'?yt:l==='인스타그램'?ig:null;if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'smooth'});else go('PR-08')})});
+ on('[data-n="유튜브"],[data-n^="이미지/인스타"]',sn,function(){go('PR-08')})}
+cur('[data-n^="공지/"],[data-n^="일정/"],[data-n="대표 연구"],[data-n="성과/1"],[data-n="성과/2"],[data-n="전체 학과 보기"],[data-n^="특징/"],[data-n="학습 현황 카드"],[data-n^="행사/"],[data-n="유튜브"],[data-n^="이미지/인스타"]');
+})();
