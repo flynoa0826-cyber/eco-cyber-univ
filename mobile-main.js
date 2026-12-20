@@ -110,7 +110,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
 
  // ---- SNS: 유튜브 / 인스타그램 / 블로그 change the content in place, sliding from the side
  (function(){var sec=M('SNS');if(!sec)return;var body=q('[data-n="내용"]',sec),yt=M('유튜브',sec),ig=M('인스타그램',sec);if(!body||!yt||!ig)return;
-  var U='https://images.unsplash.com/',bg=function(e){return e?getComputedStyle(e).backgroundImage:''};
+  var U='https://images.unsplash.com/',bg=function(e){if(!e)return '';var i=e.querySelector('.phi');var b=getComputedStyle(i||e).backgroundImage;return b&&b!=='none'?b:getComputedStyle(e).backgroundImage};
   var IG=qa('[data-n^="이미지/인스타"]',ig).map(bg),XIG=['photo-1466629437334-b4f6603563c5','photo-1497435334941-8c899ee9e8e9','photo-1562007768-d8d528ab3eb4'].map(function(p){return 'url("'+U+p+'?w=440&h=440&fit=crop&q=80&fm=jpg")'});
   var LINE='1px solid #E5E8EB',NAVY='#101820',GRAY='#6B737D',GREEN='#008545';
   function el(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
@@ -122,7 +122,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
    if(k==='유튜브'){var v=yt.cloneNode(true);v.style.display='';v.style.transform='';v.style.opacity='';p.appendChild(v);clk(v,function(){go('PR-08')});var L=el('div','display:flex;flex-direction:column');
     [['ECU 캠퍼스 투어: 지역 학습관 5곳 한 번에 보기','조회수 6,400회 · 2주 전 · 8:21',IG[2]],['재학생 인터뷰: 퇴근 후 한 시간의 공부','조회수 9,800회 · 1개월 전 · 5:37',IG[3]],['2027학년도 입학 설명회 다시 보기','조회수 3,100회 · 1개월 전 · 42:10',IG[4]]].forEach(function(d){
      L.appendChild(row(d[2],128,72,6,false,[el('div','font-size:15px;font-weight:500;line-height:1.4;color:'+NAVY+';letter-spacing:-0.01em;word-break:keep-all',d[0]),el('div','font-size:13px;line-height:1.5;color:'+GRAY,d[1])],false))});p.appendChild(L)}
-   else if(k==='인스타그램'){var g=ig.cloneNode(true);g.style.display='';g.style.transform='';g.style.opacity='';var gr=q('[data-n="그리드"]',g),c0=gr.children[0];XIG.forEach(function(u,i){var c=c0.cloneNode(true);c.setAttribute('data-n','이미지/인스타 '+(7+i));c.style.backgroundImage=u;gr.appendChild(c)});qa('[data-n^="이미지/인스타"]',g).forEach(function(i){i.style.cursor='pointer';i.addEventListener('click',function(e){e.stopPropagation();hold();go('PR-08')})});var fb=q('[data-n="버튼/팔로우"]',g);if(fb)fb.addEventListener('click',function(e){e.stopPropagation();hold();go('PR-08')});p.appendChild(g)}
+   else if(k==='인스타그램'){var g=ig.cloneNode(true);g.style.display='';g.style.transform='';g.style.opacity='';var gr=q('[data-n="그리드"]',g),c0=gr.children[0];XIG.forEach(function(u,i){var c=c0.cloneNode(true);c.setAttribute('data-n','이미지/인스타 '+(7+i));var ph=c.querySelector('.phi');if(ph)ph.style.backgroundImage=u;else c.style.backgroundImage=u;gr.appendChild(c)});qa('[data-n^="이미지/인스타"]',g).forEach(function(i){i.style.cursor='pointer';i.addEventListener('click',function(e){e.stopPropagation();hold();go('PR-08')})});var fb=q('[data-n="버튼/팔로우"]',g);if(fb)fb.addEventListener('click',function(e){e.stopPropagation();hold();go('PR-08')});p.appendChild(g)}
    else{var L2=el('div','display:flex;flex-direction:column');
     [['학습 팁','직장인 재학생이 알려 주는 주 10시간 공부 루틴','2026.11.28',IG[1]],['캠퍼스','부산 학습관 스터디룸, 이렇게 예약하세요','2026.11.20',IG[2]],['입학','편입학 준비생이 가장 많이 묻는 질문 7가지','2026.11.12',IG[3]],['연구','도시 습지 연구팀의 현장 조사 하루','2026.11.03',IG[4]]].forEach(function(d,i){
      L2.appendChild(row(d[3],88,88,8,i===0,[el('div','font-size:13px;font-weight:700;line-height:1.4;color:'+GREEN,d[0]),el('div','font-size:16px;font-weight:500;line-height:1.4;color:'+NAVY+';letter-spacing:-0.01em;word-break:keep-all',d[1]),el('div','font-size:13px;line-height:1.5;color:'+GRAY,d[2])],true))});p.appendChild(L2);
@@ -132,7 +132,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   function show(k,el2){if(k===cur)return;var dir=ORDER.indexOf(k)>ORDER.indexOf(cur)?1:-1;cur=k;
    var kids=[].slice.call(body.children);kids.forEach(function(c){c.style.display='none'});
    var t;if(k==='__0'){home.forEach(function(c){c.style.display=''});t=body}else{t=P[k]||(P[k]=panel(k));if(t.parentNode!==body)body.appendChild(t);t.style.display='flex'}
-   tabOn(sec,el2);var tg=k==='__0'?home:[t];tg.forEach(function(x){x.style.transition='none';x.style.transform='translateX('+(dir*40)+'px)';x.style.opacity='0';void x.offsetWidth;x.style.transition='transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s';x.style.transform='translateX(0)';x.style.opacity='1'})}
+   tabOn(sec,el2);var tg=k==='__0'?home:[t];tg.forEach(function(x){x.style.transition='';x.style.transform='';x.style.opacity='';if(x.animate)x.animate([{transform:'translateX('+(dir*40)+'px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:400,easing:'cubic-bezier(.2,.7,.2,1)'})})}
   qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='유튜브'||l==='인스타그램'||l==='블로그')show(l,e);else show('__0',null)})});
   clk(yt,function(){go('PR-08')});qa('[data-n^="이미지/인스타"]',ig).forEach(function(i){clk(i,function(){go('PR-08')})})})();
 
