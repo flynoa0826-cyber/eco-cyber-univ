@@ -96,7 +96,7 @@ function wireLinks(){
  qa('[data-n="M/헤더"] [data-n="로고"],[data-n^="테마="] [data-n="로고"]',root).forEach(function(b){b.addEventListener('click',function(){go('index')})});
  qa('[data-n="검색"]',root).forEach(function(b){b.addEventListener('click',function(){go('COM-01')})});
  var ft=q('[data-n="M/푸터"]',root);if(ft)qa('div',ft).forEach(function(d){if(d.children.length)return;var x=d.textContent.trim();if(x in FTX)d.classList.add('ftl')});
- qa('[data-n="행"]',root).forEach(function(r){if(q('[data-n="제목 줄"]',r))r.classList.add('brow')});
+ qa('[data-n="게시판 목록"]>[data-n="행"]',root).forEach(function(r){r.classList.add('brow')});
  qa('[data-n="버튼/add"]',root).forEach(function(b){b.addEventListener('click',function(){hold();var hd=b.closest('[data-n="섹션 제목"]')||b.parentElement,tx=hd?hd.textContent.trim():'';for(var i=0;i<SEC.length;i++)if(tx.indexOf(SEC[i][0])===0)return go(SEC[i][1]);go(null)})});
  var fl=q('[data-n="M/플로팅 버튼"]',root),top=fl?fl.firstElementChild:null;if(fl&&top&&top.tagName!=='IMG'){top=document.createElement('img');fl.insertBefore(top,fl.firstElementChild)}if(top&&top.tagName==='IMG'){var tb=document.createElement('button');tb.type='button';tb.className='mtop';tb.setAttribute('aria-label','맨 위로');tb.innerHTML='<svg width="24" height="24" viewBox="0 -960 960 960" fill="#101820"><path d="M450-674 264-488q-9 9-21 9t-21-9q-9-9-9-21t9-21l237-237q5-5 10-7t11-2q6 0 11 2t10 7l237 237q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-674v434q0 13-8.5 21.5T480-210q-13 0-21.5-8.5T450-240v-434Z"/></svg>';top.replaceWith(tb);top=tb}if(top)top.addEventListener('click',function(){hold();scrollTo({top:0,behavior:'smooth'})});
  var cb=q('[data-n="챗봇"]',root);if(cb)cb.addEventListener('click',function(){go('ADM-08')});
