@@ -55,6 +55,7 @@
 #mwrap [data-n="고정 목차"]{margin-bottom:24px}
 #mwrap [data-n="히어로"]>[data-n="이미지/히어로"],#mwrap [data-n="히어로"]>[data-n="그라데이션"],#mwrap [data-n="히어로"]>[data-n="그라데이션/좌측"]{height:100%!important;bottom:0}
 #mwrap [data-n="Focus on ECU"]{padding-bottom:28px!important}
+#mwrap .mtop{width:48px!important;height:48px!important;min-width:48px;flex:0 0 48px;align-self:center;border-radius:50%;background:#fff;border:1px solid #B4BCC3;box-shadow:0 6px 16px rgba(11,31,58,.16);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 #mwrap .cmfd0te{position:absolute;left:0px;top:0px;width:375px;height:1152px;background:url(img/0eb6b317849536564c2499648cda6d39af0ab194.jpg) center/cover no-repeat,url(img/13123f52f57020fb79375bcee555accd212d2ed8.jpg) center/cover no-repeat;}
 #mwrap .cjcxey2{position:absolute;left:0px;top:0px;width:375px;height:1152px;background:linear-gradient(180deg,rgba(5,20,26,0.72) 0%,rgba(5,20,26,0.5) 10%,rgba(5,20,26,0.1) 20%,rgba(5,20,26,0.05) 55%,rgba(5,20,26,0.6) 70%,rgba(5,20,26,0.92) 100%);}
