@@ -220,3 +220,12 @@ var sn=S('SNS');if(sn){(function(){var body=q('[data-n="내용"]',sn),yt=q('[dat
  on('[data-n="유튜브"],[data-n^="이미지/인스타"]',sn,function(){go('PR-08')})})()}
 cur('[data-n^="공지/"],[data-n^="일정/"],[data-n="대표 연구"],[data-n="성과/1"],[data-n="성과/2"],[data-n="전체 학과 보기"],[data-n^="특징/"],[data-n="학습 현황 카드"],[data-n^="행사/"],[data-n="유튜브"],[data-n^="이미지/인스타"]');
 })();
+
+// ---- every school logo (header and footer, PC and mobile) goes to the main page
+(function(){var D=window.ECU||{};function go(){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat(['index']);return}location.href='index.html'}
+ function wire(){['wrap','mwrap'].forEach(function(id){var R=document.getElementById(id);if(!R)return;
+  [].slice.call(R.querySelectorAll('div')).forEach(function(d){if(d._logo)return;var t=(d.innerText||d.textContent||'').replace(/\s+/g,'');if(!/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(t))return;if(!d.querySelector('img,svg'))return;
+   var p=d.parentElement;if(p&&p._logo)return;var pt=p?(p.innerText||'').replace(/\s+/g,''):'';if(p&&/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(pt)&&p.querySelector('img,svg'))return;
+   d._logo=1;d.style.cursor='pointer';d.setAttribute('role','link');d.setAttribute('aria-label','환경사이버대학교 메인으로');d.setAttribute('tabindex','0');
+   d.addEventListener('click',function(e){e.stopPropagation();go()},true);d.addEventListener('keydown',function(e){if(e.key==='Enter')go()})})})}
+ wire();addEventListener('load',wire);setTimeout(wire,800)})();
