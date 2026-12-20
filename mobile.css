@@ -52,7 +52,7 @@
 .mm-chips a{padding:6px 12px;border:1px solid #B4BCC3;border-radius:16px;font-size:13px;font-weight:500;color:#4A5560;text-decoration:none;letter-spacing:-.0025em}
 .mm-chips a.hot{border-color:#00A85A;color:#00A85A;font-weight:700}
 #mwrap [data-n="고정 목차"],#mwrap [data-n="고정 목차"]>[data-n="목차"]{height:auto!important;flex-shrink:0}
-#mwrap [data-n="고정 목차"]{margin-bottom:8px}
+#mwrap [data-n="고정 목차"]{margin-bottom:24px}
 
 #mwrap .cfbqut3{position:absolute;left:0px;top:0px;width:375px;height:815px;background:url(img/0eb6b317849536564c2499648cda6d39af0ab194.jpg) center/cover no-repeat,url(img/13123f52f57020fb79375bcee555accd212d2ed8.jpg) center/cover no-repeat;}
 #mwrap .c1l1piqn{position:absolute;left:0px;top:0px;width:375px;height:815px;background:linear-gradient(180deg,rgba(5,20,26,0.72) 0%,rgba(5,20,26,0.5) 10%,rgba(5,20,26,0.1) 20%,rgba(5,20,26,0.05) 55%,rgba(5,20,26,0.6) 70%,rgba(5,20,26,0.92) 100%);}
