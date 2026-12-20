@@ -224,8 +224,8 @@ cur('[data-n^="공지/"],[data-n^="일정/"],[data-n="대표 연구"],[data-n="�
 // ---- every school logo (header and footer, PC and mobile) goes to the main page
 (function(){var D=window.ECU||{};function go(){D._h=Date.now();if(window.__dry){D._log=(D._log||[]).concat(['index']);return}location.href='index.html'}
  function wire(){['wrap','mwrap'].forEach(function(id){var R=document.getElementById(id);if(!R)return;
-  [].slice.call(R.querySelectorAll('div')).forEach(function(d){if(d._logo)return;var t=(d.innerText||d.textContent||'').replace(/\s+/g,'');if(!/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(t))return;if(!d.querySelector('img,svg'))return;
-   var p=d.parentElement;if(p&&p._logo)return;var pt=p?(p.innerText||'').replace(/\s+/g,''):'';if(p&&/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(pt)&&p.querySelector('img,svg'))return;
+  [].slice.call(R.querySelectorAll('div')).forEach(function(d){if(d._logo)return;var t=(d.innerText||d.textContent||'').replace(/\s+/g,'');if(!/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(t))return;if(d.querySelectorAll('img,svg').length!==1)return;var bb=d.getBoundingClientRect();if(bb.width>420)return;
+   var p=d.parentElement;if(p&&p._logo)return;var pt=p?(p.innerText||'').replace(/\s+/g,''):'';if(p&&/^환경사이버대학교(ECOCYBERUNIVERSITY)?$/.test(pt)&&p.querySelectorAll('img,svg').length===1&&p.getBoundingClientRect().width<=420)return;
    d._logo=1;d.style.cursor='pointer';d.setAttribute('role','link');d.setAttribute('aria-label','환경사이버대학교 메인으로');d.setAttribute('tabindex','0');
    d.addEventListener('click',function(e){e.stopPropagation();go()},true);d.addEventListener('keydown',function(e){if(e.key==='Enter')go()})})})}
  wire();addEventListener('load',wire);setTimeout(wire,800)})();
