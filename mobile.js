@@ -41,9 +41,12 @@ function closeMenu(){if(!menu)return;menu.classList.remove('on');dim.classList.r
 var drop=null;
 function closeDrop(){if(drop){drop.remove();drop=null}}
 function wireBar(){var bar=q('[data-n="M/위치 바"]',root);if(!bar)return;var lcs=qa('.lnb .lc');
- var cells=[q('[data-n="메뉴/2뎁스"]',bar),q('[data-n="메뉴/3뎁스"]',bar)];
- cells.forEach(function(c,k){if(!c)return;var src=lcs[lcs.length-2+k];c.addEventListener('click',function(){hold();var was=drop&&drop._k===k;closeDrop();if(was||!src)return;
-  var ul=document.createElement('ul');ul.className='mdrop';ul._k=k;qa('.ld a',src).forEach(function(a){var li=document.createElement('li');var n=a.cloneNode(true);li.appendChild(n);ul.appendChild(li)});
+ var cells=[q('[data-n="메뉴/1뎁스"]',bar),q('[data-n="메뉴/2뎁스"]',bar),q('[data-n="메뉴/3뎁스"]',bar)];
+ var path=q('[data-n="경로"]',bar);if(path){path.classList.add('mpath');var toEnd=function(){path.scrollLeft=path.scrollWidth};toEnd();setTimeout(toEnd,300);addEventListener('load',toEnd)}
+ cells.forEach(function(c,k){if(!c)return;var src=k===0?null:lcs[lcs.length-3+k];c.addEventListener('click',function(){hold();var was=drop&&drop._k===k;closeDrop();if(was)return;
+  var ul=document.createElement('ul');ul.className='mdrop';ul._k=k;
+  if(k===0){(D.nav||[]).forEach(function(m){var li=document.createElement('li'),a=document.createElement('a');a.href=m[1]+'.html';a.textContent=m[0];li.appendChild(a);ul.appendChild(li)})}
+  else{if(!src)return;qa('.ld a',src).forEach(function(a){var li=document.createElement('li');var n=a.cloneNode(true);li.appendChild(n);ul.appendChild(li)})}
   ul.style.top=(bar.offsetTop+bar.offsetHeight)+'px';root.appendChild(ul);drop=ul})});
  var ims=qa(':scope>img',bar),hm=ims[0],sh=ims.length>1?ims[ims.length-1]:null;if(hm)hm.addEventListener('click',function(){go('index')});
  if(sh)sh.addEventListener('click',function(){hold();var u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){D.toast&&D.toast('주소를 복사했습니다.')})}else if(D.toast)D.toast()});
@@ -99,7 +102,8 @@ function unclip(){qa('div',root).forEach(function(d){if(d.children.length)return
  if(r.right>pr.right-parseFloat(ps.paddingRight)+1||d.scrollWidth>d.clientWidth+1){d.style.whiteSpace='normal';d.style.wordBreak='keep-all';d.style.minWidth='0';d.style.flexShrink='1'}})}
 function layer(){qa('div',root).forEach(function(p){var ks=p.children,abs=false;for(var i=0;i<ks.length;i++){var cs=getComputedStyle(ks[i]);if(cs.position==='absolute'){abs=true;continue}if(abs&&cs.position==='static')ks[i].style.position='relative'}})}
 function settle(){unclip();wireScroll();mascots()}
-function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();D.mroot=root;if(D.onM)D.onM();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();mascots()});}
+function floatOut(){var fl=q('[data-n="M/플로팅 버튼"]',box);if(!fl)return;var hb=document.getElementById('mfloat');if(!hb){hb=document.createElement('div');hb.id='mfloat';box.appendChild(hb)}if(fl.parentElement!==hb)hb.appendChild(fl);fl.style.transformOrigin='100% 100%';fl.style.transform='scale('+Z+')';fl.style.right=(16*Z)+'px';fl.style.bottom=(16*Z)+'px'}
+function build(){if(built)return;built=true;box.appendChild(tpl.content.cloneNode(true));root=box.firstElementChild;fit();wireBar();wireLinks();wireStates();layer();floatOut();D.mroot=root;if(D.onM)D.onM();requestAnimationFrame(function(){unclip();wireScroll();mascots()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(settle);addEventListener('load',settle);addEventListener('resize',function(){fit();floatOut();mascots()});}
 function check(){if(MQ.matches)build();else closeMenu()}
 if(MQ.addEventListener)MQ.addEventListener('change',check);else if(MQ.addListener)MQ.addListener(check);
 check();

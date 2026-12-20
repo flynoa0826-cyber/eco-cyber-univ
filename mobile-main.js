@@ -35,8 +35,8 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
 
  // ---- hero slider
  (function(){var copy=M('히어로 문구'),pc=P('히어로 문구');if(!copy||!pc)return;var hero=M('히어로'),bg=hero&&q(':scope>[data-n="이미지/히어로"]',hero);
-  var reg=Region(copy,pc),i=0,paused=false,el=0,last=0,DUR=5000,bg0=bg?bg.style.backgroundImage:'',bgk=[bg0];
-  for(var k=2;k<=5;k++){var f=frag('hbg'+k),u='';if(f){u=getComputedStyle(f.firstElementChild).backgroundImage;f.remove()}bgk.push(u)}
+  var reg=Region(copy,pc),i=0,paused=false,el=0,last=0,DUR=5000,U='https://images.unsplash.com/photo-',Q='?w=828&h=1792&fit=crop&q=80&fm=jpg',bgk=['1577555695198-590127bcee8b','1765650114706-6f71e3cc904a','1773332585956-2d0e8ac80cb6','1773332598413-a6d5279d1ae8','1720527599446-941d90555a21'].map(function(x){return 'url('+U+x+Q+')'});
+  bgk.slice(1).forEach(function(u){var im=new Image();im.src=u.slice(4,-1)});if(bg)bg.style.backgroundImage=bgk[0];
   var cur=M('현재',copy),ctl=M('슬라이드 컨트롤',copy),imgs=ctl?qa(':scope>img',ctl):[];var pause=imgs[0],arr=imgs[1];
   function bar(){if(cur){cur.style.transition='none';cur.style.width=Math.min(100,el/DUR*100)+'%'}}
   function show(n){i=(n+5)%5;reg.set(i?'hcopy'+(i+1):'__0');if(bg&&bgk[i])bg.style.backgroundImage=bgk[i];el=0;bar()}
@@ -115,7 +115,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   if(rs){var dd=null;clk(rs,function(){if(dd){dd.remove();dd=null;return}dd=document.createElement('div');dd.className='mrel';['환경부','국가평생교육진흥원','한국원격대학협의회','K-MOOC','학점은행제'].forEach(function(x){var a=document.createElement('button');a.type='button';a.textContent=x;a.addEventListener('click',function(e){e.stopPropagation();hold();if(D.toast)D.toast('외부 사이트로 연결됩니다.')});dd.appendChild(a)});rs.style.position='relative';for(var e=rs;e&&e!==ft.parentElement;e=e.parentElement)e.style.overflow='visible';rs.appendChild(dd)})}}
 
  // ---- TOP appears once the first screen has scrolled away
- var tb=q('.mtop',root),an=document.querySelector('.allnav'),fo=M('M/푸터');var tv=function(){if(tb)tb.classList.toggle('mhide',scrollY<innerHeight*0.6);if(an&&fo)an.classList.toggle('mhide',fo.getBoundingClientRect().top<innerHeight)};addEventListener('scroll',tv,{passive:true});tv()
+ var tb=q('#mwrap .mtop'),an=document.querySelector('.allnav'),fo=M('M/푸터');var tv=function(){if(tb)tb.classList.toggle('mhide',scrollY<innerHeight*0.6);if(an&&fo)an.classList.toggle('mhide',fo.getBoundingClientRect().top<innerHeight)};addEventListener('scroll',tv,{passive:true});tv()
 }
 function run(){var r=D.mroot||(document.getElementById('mwrap')||{}).firstElementChild;if(r)init(r)}
 D.onM=run;run();
