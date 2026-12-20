@@ -45,7 +45,11 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   function show(n){i=(n+5)%5;reg.set(i?'hcopy'+(i+1):'__0');if(bg&&bgk[i])bg.style.backgroundImage=bgk[i];el=0;bar()}
   function tick(t){if(!last)last=t;var d=t-last;last=t;if(!paused&&!document.hidden&&copy.getBoundingClientRect().bottom>0){el+=Math.min(d,100);if(el>=DUR)show(i+1);else bar()}requestAnimationFrame(tick)}
   if(pause)clk(pause,function(){paused=!paused;pause.style.opacity=paused?.5:1});
-  arrows(arr,function(d){show(i+d)});requestAnimationFrame(tick)})();
+  arrows(arr,function(d){show(i+d)});
+  // swipe left/right on the hero changes the slide; hidden buttons keep prev/next for keyboard and screen readers
+  if(hero){var sx=0,sy=0,tr=false;hero.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;tr=true},{passive:true});
+   hero.addEventListener('touchend',function(e){if(!tr)return;tr=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){hold();show(i+(dx<0?1:-1))}},{passive:true})}
+  if(ctl&&!arr){[['이전 슬라이드',-1],['다음 슬라이드',1]].forEach(function(a){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',a[0]);b.style.cssText='position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0';b.addEventListener('click',function(){hold();show(i+a[1])});ctl.appendChild(b)})}requestAnimationFrame(tick)})();
 
  // ---- Focus on ECU: arrows move the card row one card
  (function(){var f=M('Focus on ECU');if(!f)return;var row=M('카드',f),hd=M('제목',f),a=hd&&q('img',hd);if(!row)return;var sc=row.closest('.mscroll')||row;
@@ -134,6 +138,11 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   clk(yt,function(){go('PR-08')});qa('[data-n^="이미지/인스타"]',ig).forEach(function(i){clk(i,function(){go('PR-08')})})})();
 
  qa('[data-n="섹션 제목"]',root).forEach(function(h){var sc=h.parentElement;if(q('[data-n^="탭/"]',h))tabOn(h.parentElement.closest('[data-n]')||sc,null)});
+ // ---- floating chatbot and screen list stay hidden on the first screen, then appear after scrolling
+ (function(){var els=[document.getElementById('mfloat'),document.querySelector('a.allnav')].filter(Boolean);if(!els.length)return;
+  els.forEach(function(e){e.style.transition='opacity .25s ease, transform .25s ease'});
+  function upd(){var mw=document.getElementById('mwrap'),mob=mw&&getComputedStyle(mw).display!=='none';var on=!mob||(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.6;els.forEach(function(e){e.style.opacity=on?'1':'0';e.style.transform=on?'':'translateY(12px)';e.style.pointerEvents=on?'':'none';e.setAttribute('aria-hidden',on?'false':'true')})}
+  upd();window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd)})();
  // ---- section "+" buttons
  var SEC={'뉴스·공지':'PR-02','연구·교육 성과':'EDU-04','학부·학과':'EDU-01','ECU 역사':'ABT-05','온라인 캠퍼스':'LRN-01','ECU 피플':'PR-04','행사·일정':'ACA-01','SNS':'PR-08'};
  qa('[data-n="섹션 제목"] [data-n="행"]>img',root).forEach(function(im){var s=im.closest('[data-n="ECU 피플"],[data-n="행사·일정"],[data-n="뉴스·공지"],[data-n="연구·교육 성과"],[data-n="학부·학과"],[data-n="ECU 역사"],[data-n="온라인 캠퍼스"],[data-n="SNS"]');clk(im,function(){go(SEC[dn(s)]||null)})});
