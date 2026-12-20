@@ -112,7 +112,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
 
  // ---- footer: logo and related sites
  var ft=M('M/푸터');if(ft){var lg=M('로고',ft);if(lg)clk(lg,function(){go('index')});var rs=M('관련 사이트',ft);
-  if(rs){var dd=null;clk(rs,function(){if(dd){dd.remove();dd=null;return}dd=document.createElement('div');dd.className='mrel';['환경부','국가평생교육진흥원','한국원격대학협의회','K-MOOC','학점은행제'].forEach(function(x){var a=document.createElement('button');a.type='button';a.textContent=x;a.addEventListener('click',function(e){e.stopPropagation();hold();if(D.toast)D.toast('외부 사이트로 연결됩니다.')});dd.appendChild(a)});rs.style.position='relative';rs.appendChild(dd)})}}
+  if(rs){var dd=null;clk(rs,function(){if(dd){dd.remove();dd=null;return}dd=document.createElement('div');dd.className='mrel';['환경부','국가평생교육진흥원','한국원격대학협의회','K-MOOC','학점은행제'].forEach(function(x){var a=document.createElement('button');a.type='button';a.textContent=x;a.addEventListener('click',function(e){e.stopPropagation();hold();if(D.toast)D.toast('외부 사이트로 연결됩니다.')});dd.appendChild(a)});rs.style.position='relative';for(var e=rs;e&&e!==ft.parentElement;e=e.parentElement)e.style.overflow='visible';rs.appendChild(dd)})}}
 
  // ---- TOP appears once the first screen has scrolled away
  var tb=q('.mtop',root),an=document.querySelector('.allnav'),fo=M('M/푸터');var tv=function(){if(tb)tb.classList.toggle('mhide',scrollY<innerHeight*0.6);if(an&&fo)an.classList.toggle('mhide',fo.getBoundingClientRect().top<innerHeight)};addEventListener('scroll',tv,{passive:true});tv()
