@@ -85,7 +85,7 @@ function wire(items){if(items.length<2)return;var cnt={};items.forEach(function(
   if(TB){for(var i=0;i<TB.length;i++)if(TB[i][0]===x){if(TB[i][1]===pid)return;return go(TB[i][1])}}
   items.forEach(function(o){o.className=N[0];if(inner(o))inner(o).className=N[1]});t.className=A[0];if(inner(t))inner(t).className=A[1]})})}
 function wireStates(){
- groups('[data-n^="탭/"]').forEach(wire);groups('[data-n^="선택/"]').forEach(wire);
+ groups('[data-n^="탭/"]').filter(function(g){return !(pid==='index'&&g[0].closest('[data-n="섹션 제목"]'))}).forEach(wire);groups('[data-n^="선택/"]').forEach(wire);
  qa('[data-n^="체크/"],[data-n="체크박스"]',root).forEach(function(c){c.addEventListener('click',function(){hold();c.classList.toggle('unchk')})});
  qa('[data-n="질문"]',root).forEach(function(qq){var a=qq.nextElementSibling,has=a&&a.getAttribute('data-n')==='답변';if(!has)qq.classList.add('shut');qq.addEventListener('click',function(){hold();if(has){a.classList.toggle('hide');qq.classList.toggle('shut')}else if(D.toast)D.toast('답변을 준비하고 있습니다.')})});
 }

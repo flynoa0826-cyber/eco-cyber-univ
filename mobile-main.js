@@ -29,7 +29,7 @@ function arrows(img,fn){if(!img||img._mk)return;img._mk=1;img.classList.add('mcl
  img.addEventListener('click',function(e){e.stopPropagation();hold();var r=img.getBoundingClientRect();fn(e.clientX<r.left+r.width/2?-1:1)})}
 function tabOn(sec,el){var ts=qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec);if(!ts.length)return;if(!el)el=ts[0];
  var lab=function(t){return q('[data-n="라벨"]',t)||leaves(t)[0]||t},bar=function(t){return q('[data-n="선택 표시"]',t)};
- if(!sec._tb){var on=ts[0],off=ts[1]||ts[0],a=getComputedStyle(lab(on)),b=getComputedStyle(lab(off)),c=bar(on)?getComputedStyle(bar(on)).backgroundColor:'';sec._tb={sc:a.color,sw:a.fontWeight,dc:b.color,dw:b.fontWeight,bc:c}}var S=sec._tb;
+ var H=ts[0].closest('[data-n="섹션 제목"]');if(!H._tb){var on=ts[0],off=ts[1]||ts[0],a=getComputedStyle(lab(on)),b=getComputedStyle(lab(off)),c=bar(on)?getComputedStyle(bar(on)).backgroundColor:'';H._tb={sc:a.color,sw:a.fontWeight,dc:b.color,dw:b.fontWeight,bc:c}}var S=H._tb;
  ts.forEach(function(t){var on=t===el,l=lab(t),b=bar(t);l.style.transition='color .2s';l.style.color=on?S.sc:S.dc;l.style.fontWeight=on?S.sw:S.dw;if(b){b.style.transition='background-color .2s';b.style.backgroundColor=on?S.bc:'transparent'}t.setAttribute('role','tab');t.setAttribute('aria-selected',on?'true':'false')})}
 function labelOf(t,stop){for(var k=0;k<4&&t&&t!==stop;k++,t=t.parentElement){var x=N(t.textContent);if(x)return x}return ''}
 
