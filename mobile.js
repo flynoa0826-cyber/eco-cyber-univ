@@ -52,6 +52,7 @@ function wireBar(){var bar=q('[data-n="M/위치 바"]',root);if(!bar)return;var 
 
 // ---------- horizontal scroll lists + indicators
 var scrolled=false;function wireScroll(){if(scrolled)return;scrolled=true;
+ qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||cs.overflow!=='hidden'||cs.flexWrap==='wrap')return;var n=el.getAttribute('data-n')||'';if(!/목차|탭|분류|칩|카드|가로 스크롤|필터/.test(n))return;for(var i=0;i<el.children.length;i++){var k=el.children[i];if(parseFloat(getComputedStyle(k).flexGrow)===0)k.style.flexShrink='0'}});
  qa('div',root).forEach(function(el){var cs=getComputedStyle(el);if(cs.display!=='flex'||cs.flexDirection!=='row'||!el.children.length)return;if(el.scrollWidth<=el.clientWidth+4)return;if(el.getBoundingClientRect().width>root.getBoundingClientRect().width+1)return;
   el.classList.add('mscroll');var n=el.getAttribute('data-n')||'';if(n==='카드'||/사진|갤러리|그리드/.test(n))el.classList.add('msnap')});
  qa('[data-n="M/스크롤 인디케이터"]',root).forEach(function(ind){var sc=ind.previousElementSibling;if(!sc||!sc.classList.contains('mscroll'))return;var th=ind.firstElementChild;if(!th)return;
