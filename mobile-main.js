@@ -15,7 +15,7 @@ var HOLD=null;
 function frag(k){if(!F[k])return null;var w=document.getElementById('wrap');if(!w)return null;if(!HOLD){HOLD=document.createElement('div');HOLD.style.display='none';w.appendChild(HOLD)}var d=document.createElement('div');d.innerHTML=F[k];HOLD.appendChild(d);return d}
 function fade(e){e.classList.remove('mfade');void e.offsetWidth;e.classList.add('mfade')}
 // Region: mobile block m mirrors PC block p; fragments written for p are poured into m by matching texts and photos
-function Region(m,p){if(!m||!p)return null;var P=leaves(p),M=leaves(m),byT={},used={},pairs=[];
+function Region(m,p){if(!m||!p)return null;var P=leaves(p),M=leaves(m).filter(function(e){var h=e.closest('[data-n="섹션 제목"]');return !h||h===m||m.contains(h)&&h.contains(m)}),byT={},used={},pairs=[];
  P.forEach(function(e,i){var t=N(e.textContent);(byT[t]=byT[t]||[]).push(i)});
  M.forEach(function(e){var t=N(e.textContent),l=byT[t];if(!l)return;var k=used[t]||0;if(k<l.length){pairs.push([e,l[k],e.innerHTML]);used[t]=k+1}});
  var PB=bgs(p).map(function(e){return pid(getComputedStyle(e).backgroundImage)}),mb=[];
@@ -27,13 +27,10 @@ function Region(m,p){if(!m||!p)return null;var P=leaves(p),M=leaves(m),byT={},us
 // arrows drawn as one picture: left half goes back, right half forward
 function arrows(img,fn){if(!img||img._mk)return;img._mk=1;img.classList.add('mclk');img.setAttribute('role','button');img.setAttribute('aria-label','이전 · 다음');
  img.addEventListener('click',function(e){e.stopPropagation();hold();var r=img.getBoundingClientRect();fn(e.clientX<r.left+r.width/2?-1:1)})}
-function tabOn(sec,el){var ts=qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec),tt=q('[data-n="섹션 제목"] [data-n="타이틀"]',sec);if(!tt||!ts.length)return;var tc=qa('div',tt).filter(function(x){return !x.children.length&&N(x.textContent)})[0],pt=q('[data-n="포인트"]',tt);if(!tc)return;
- var lf=function(t){return t.firstElementChild&&!t.firstElementChild.children.length?t.firstElementChild:t};
- if(!sec._tb){var a=getComputedStyle(tc),b=getComputedStyle(lf(ts[0]));sec._tb={tc:a.color,ts:a.fontSize,gc:b.color,gs:b.fontSize}}var S=sec._tb;
- qa('.mtpt',sec).forEach(function(x){x.remove()});
- if(!el){tc.style.color='';tc.style.fontSize='';if(pt)pt.style.visibility='';ts.forEach(function(t){var d=lf(t);d.style.color='';d.style.fontSize='';t.removeAttribute('aria-selected')});return}
- tc.style.color=S.gc;tc.style.fontSize=S.gs;if(pt)pt.style.visibility='hidden';
- ts.forEach(function(t){var d=lf(t);if(t===el){d.style.color=S.tc;d.style.fontSize=(parseFloat(S.ts)*24/28)+'px';t.setAttribute('aria-selected','true');if(pt){var c=pt.cloneNode(true);c.classList.add('mtpt');c.style.visibility='';t.style.display='flex';t.style.alignItems='flex-start';t.style.gap='4px';t.insertBefore(c,t.firstChild)}}else{d.style.color='';d.style.fontSize='';t.removeAttribute('aria-selected')}})}
+function tabOn(sec,el){var ts=qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec);if(!ts.length)return;if(!el)el=ts[0];
+ var lab=function(t){return q('[data-n="라벨"]',t)||leaves(t)[0]||t},bar=function(t){return q('[data-n="선택 표시"]',t)};
+ if(!sec._tb){var on=ts[0],off=ts[1]||ts[0],a=getComputedStyle(lab(on)),b=getComputedStyle(lab(off)),c=bar(on)?getComputedStyle(bar(on)).backgroundColor:'';sec._tb={sc:a.color,sw:a.fontWeight,dc:b.color,dw:b.fontWeight,bc:c}}var S=sec._tb;
+ ts.forEach(function(t){var on=t===el,l=lab(t),b=bar(t);l.style.transition='color .2s';l.style.color=on?S.sc:S.dc;l.style.fontWeight=on?S.sw:S.dw;if(b){b.style.transition='background-color .2s';b.style.backgroundColor=on?S.bc:'transparent'}t.setAttribute('role','tab');t.setAttribute('aria-selected',on?'true':'false')})}
 function labelOf(t,stop){for(var k=0;k<4&&t&&t!==stop;k++,t=t.parentElement){var x=N(t.textContent);if(x)return x}return ''}
 
 function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getElementById('wrap');if(!W)return;
@@ -55,8 +52,8 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   arrows(a,function(d){var c=row.firstElementChild,w=c?c.getBoundingClientRect().width+12*(root.getBoundingClientRect().width/375):240;sc.scrollBy({left:d*w,behavior:'smooth'})})})();
 
  // ---- news title tabs
- (function(){var sec=M('뉴스·공지'),ps=P('뉴스·공지');if(!sec||!ps)return;var t=Region(M('섹션 제목',sec),P('섹션 제목',ps)),b=Region(M('뉴스',sec),P('뉴스',ps));var NM={'ECU뉴스':0,'학과소식':2,'언론속ECU':3};
-  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).concat(qa('[data-n="섹션 제목"] [data-n="타이틀"]',sec)).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(!(l in NM))return;var k=NM[l];if(b)b.set(k?'news'+k+'b':'__0');tabOn(sec,k?e:null)})})})();
+ (function(){var sec=M('뉴스·공지'),ps=P('뉴스·공지');if(!sec||!ps)return;var t=Region(M('섹션 제목',sec),P('섹션 제목',ps)),b=Region(M('뉴스',sec),P('뉴스',ps));var NM={'대학뉴스':0,'학과소식':2,'언론속ECU':3};
+  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(!(l in NM))return;var k=NM[l];if(b)b.set(k?'news'+k+'b':'__0');tabOn(sec,k?e:null)})})})();
 
  // ---- notices: tabs swap the list, rows open the notice
  (function(){var box=M('공지사항'),pb=P('공지사항');if(!box||!pb)return;var reg=Region(box,pb),MAP={'학사':'__0','입학':'notice_입학','장학':'notice_장학','일반':'notice_일반'};
@@ -71,14 +68,14 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
   qa('[data-n^="일정/"]',sc).forEach(function(r){clk(r,function(){go('ACA-01')})})})();
 
  // ---- research: arrows cycle, tabs swap
- (function(){var sec=M('연구·교육 성과'),ps=P('연구·교육 성과');if(!sec||!ps)return;var reg=Region(M('container',sec),P('container',ps)),cyc=['__0','res2','res3','res4'],c=0,MAP={'연구·교육성과':'__0','수상':'res5','산학협력':'res6'};
+ (function(){var sec=M('연구·교육 성과'),ps=P('연구·교육 성과');if(!sec||!ps)return;var reg=Region(M('container',sec),P('container',ps)),cyc=['__0','res2','res3','res4'],c=0,MAP={'이달의연구':'__0','수상':'res5','산학협력':'res6'};
   var a=q('[data-n="진행"]>img',sec);arrows(a,function(d){c=(c+d+4)%4;reg.set(cyc[c])});
-  qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l in MAP){c=0;reg.set(MAP[l]);tabOn(sec,MAP[l]==='__0'?null:e)}})});
+  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l in MAP){c=0;reg.set(MAP[l]);tabOn(sec,MAP[l]==='__0'?null:e)}})});
   ['대표 연구','성과/1','성과/2'].forEach(function(n){var e=M(n,sec);if(e)clk(e,function(){go('EDU-04')})})})();
 
  // ---- departments: chips and tabs swap cards, cards open the department
  (function(){var sec=M('학부·학과'),ps=P('학부·학과');if(!sec||!ps)return;var reg=Region(M('container',sec),P('container',ps)),MAP={'학부·학과':'__0','전체':'__0','환경공학부':'dept2','기후에너지학부':'dept3','생태디자인학부':'dept4','지속가능사회학부':'dept5','대학원':'dept6','평생교육원':'dept7'};
-  qa('[data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){e.addEventListener('click',function(){hold();var l=N(e.textContent);if(l in MAP){reg.set(MAP[l]);if(e.closest('[data-n="섹션 제목"]'))tabOn(sec,MAP[l]==='__0'?null:e)}});e.classList.add('mclk')});
+  qa('[data-n^="탭/"]',sec).forEach(function(e){e.addEventListener('click',function(){hold();var l=N(e.textContent);if(l in MAP){reg.set(MAP[l]);if(e.closest('[data-n="섹션 제목"]'))tabOn(sec,MAP[l]==='__0'?null:e)}});e.classList.add('mclk')});
   var DP=D.depts||{};qa('[data-n^="학과/"]',sec).forEach(function(cd){clk(cd,function(){var nm=qa('div',cd).filter(function(x){return !x.children.length&&/학과$|과정$|원$/.test(x.textContent.trim())})[0],t=nm?nm.textContent.trim():'';go(DP[t]||'EDU-07')})});
   var all=M('전체 학과 보기',sec);if(all)clk(all,function(){go('EDU-01')});
   var LK={'교육과정':'EDU-08','교수진':'EDU-09','졸업후진로':'EDU-11'};qa('[data-n^="링크/"]',sec).forEach(function(l){clk(l,function(){go(LK[N(l.textContent)]||'EDU-07')})})})();
@@ -91,13 +88,13 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
     var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:2px';var y=document.createElement('div');y.textContent=L[0]?L[0].textContent.trim():'';y.style.cssText='font-size:13px;font-weight:700;color:#008545;line-height:1.4';var t=document.createElement('div');t.textContent=L[1]?L[1].textContent.trim():'';t.style.cssText='font-size:14px;font-weight:500;color:#101820;line-height:1.45;letter-spacing:-0.01em;word-break:keep-all';d.appendChild(y);d.appendChild(t);c.appendChild(d);arc.appendChild(c)});
    f.remove();body.parentElement.insertBefore(arc,body.nextSibling);arc.style.display='none';return arc}
   function show(k,el){var a=k==='arc'?archive():arc;if(body)body.style.display=k==='arc'?'none':'';if(a)a.style.display=k==='arc'?'grid':'none';tabOn(sec,el);fade(k==='arc'&&a?a:body)}
-  qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='기록관')show('arc',e);else if(l==='연혁')show('tl',e);else show('tl',null)})});
+  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='기록관')show('arc',e);else if(l==='연혁')show('tl',e);else show('tl',null)})});
   var LK={'연혁전체보기':'ABT-05','역대총장':'ABT-03','대학상징':'ABT-09','사진으로보는25년':'PR-06'};qa('[data-n^="링크/"]',sec).forEach(function(l){clk(l,function(){go(LK[N(l.textContent)]||'ABT-05')})});
   qa('[data-n="링크"]',sec).forEach(function(l){if(!l.closest('[data-n="연혁"]')&&!q('[data-n^="링크/"]',l))clk(l,function(){go('ABT-06')})})})();
 
  // ---- online campus
- (function(){var sec=M('온라인 캠퍼스'),ps=P('온라인 캠퍼스');if(!sec||!ps)return;var reg=Region(M('container',sec),P('container',ps)),MAP={'온라인캠퍼스':'__0','학습지원':'oc2','모바일앱':'oc3'},cur='__0';
-  qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l in MAP){cur=MAP[l];reg.set(cur);tabOn(sec,cur==='__0'?null:e)}})});
+ (function(){var sec=M('온라인 캠퍼스'),ps=P('온라인 캠퍼스');if(!sec||!ps)return;var reg=Region(M('container',sec),P('container',ps)),MAP={'온라인수업':'__0','학습지원':'oc2','모바일앱':'oc3'},cur='__0';
+  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l in MAP){cur=MAP[l];reg.set(cur);tabOn(sec,cur==='__0'?null:e)}})});
   var GO={'__0':['LRN-01','LRN-06','ADM-07'],'oc2':['LRN-06','LRN-04','LRN-05'],'oc3':['LRN-07','MY-04','LRN-07']};
   qa('[data-n^="특징/"]',sec).forEach(function(f,ix){clk(f,function(){go((GO[cur]||GO.__0)[ix]||'LRN-01')})});
   var card=M('학습 현황 카드',sec);if(card){card.style.position='relative';card.style.zIndex='3';clk(card,function(){go('MY-03')})}})();
@@ -105,7 +102,7 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
  // ---- people and events
  (function(){var sec=M('ECU 피플'),ps=P('ECU 피플');if(sec&&ps){var reg=Region(sec,ps),cyc=['__0','ppl2','ppl3'],c=0;
    var a=q('[data-n="진행"]>img',sec);arrows(a,function(d){c=(c+d+3)%3;reg.set(cyc[c])});
-   qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='동문이야기'){c=0;reg.set('ppl4');tabOn(sec,e)}else if(l==='ECU피플'){c=0;reg.set('__0');tabOn(sec,null)}})})}
+   qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='동문이야기'){c=0;reg.set('ppl4');tabOn(sec,e)}else if(l==='전체'){c=0;reg.set('__0');tabOn(sec,null)}})})}
   qa('[data-n^="행사/"]',root).forEach(function(r){clk(r,function(){go(/입학설명회/.test(N(r.textContent))?'ADM-09':'LIF-09')})})})();
 
  // ---- SNS: 유튜브 / 인스타그램 / 블로그 change the content in place, sliding from the side
@@ -133,9 +130,10 @@ function init(root){if(!root||root._mm)return;root._mm=1;var W=document.getEleme
    var kids=[].slice.call(body.children);kids.forEach(function(c){c.style.display='none'});
    var t;if(k==='__0'){home.forEach(function(c){c.style.display=''});t=body}else{t=P[k]||(P[k]=panel(k));if(t.parentNode!==body)body.appendChild(t);t.style.display='flex'}
    tabOn(sec,el2);var tg=k==='__0'?home:[t];tg.forEach(function(x){x.style.transition='';x.style.transform='';x.style.opacity='';if(x.animate)x.animate([{transform:'translateX('+(dir*40)+'px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:400,easing:'cubic-bezier(.2,.7,.2,1)'})})}
-  qa('[data-n="섹션 제목"] [data-n^="탭/"],[data-n="섹션 제목"] [data-n="타이틀"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='유튜브'||l==='인스타그램'||l==='블로그')show(l,e);else show('__0',null)})});
+  qa('[data-n="섹션 제목"] [data-n^="탭/"]',sec).forEach(function(e){clk(e,function(){var l=N(e.textContent);if(l==='유튜브'||l==='인스타그램'||l==='블로그')show(l,e);else show('__0',null)})});
   clk(yt,function(){go('PR-08')});qa('[data-n^="이미지/인스타"]',ig).forEach(function(i){clk(i,function(){go('PR-08')})})})();
 
+ qa('[data-n="섹션 제목"]',root).forEach(function(h){var sc=h.parentElement;if(q('[data-n^="탭/"]',h))tabOn(h.parentElement.closest('[data-n]')||sc,null)});
  // ---- section "+" buttons
  var SEC={'뉴스·공지':'PR-02','연구·교육 성과':'EDU-04','학부·학과':'EDU-01','ECU 역사':'ABT-05','온라인 캠퍼스':'LRN-01','ECU 피플':'PR-04','행사·일정':'ACA-01','SNS':'PR-08'};
  qa('[data-n="섹션 제목"] [data-n="행"]>img',root).forEach(function(im){var s=im.closest('[data-n="ECU 피플"],[data-n="행사·일정"],[data-n="뉴스·공지"],[data-n="연구·교육 성과"],[data-n="학부·학과"],[data-n="ECU 역사"],[data-n="온라인 캠퍼스"],[data-n="SNS"]');clk(im,function(){go(SEC[dn(s)]||null)})});
