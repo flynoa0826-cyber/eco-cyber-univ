@@ -10,7 +10,7 @@ var SEC=[['ECU 뉴스','PR-02'],['연구','EDU-04'],['학부·학과','EDU-01'],
 var CHIP=[['예비 신입생','ADM-02'],['재학생','MY-01'],['교직원',null],['동문','LIF-11'],['방문객','ABT-11'],['등교하기','MY-02'],['입학지원센터','ADM-01',1],['대학원','EDU-02'],['ECU 포털','MY-01'],['ENG',null]];
 var FTX={'총장 인사말':1,'개인정보처리방침':1,'이용약관':1,'이메일무단수집거부':1,'영상정보처리기기 운영방침':1,'찾아오시는 길':1,'사이트맵':1,'YouTube':1,'Instagram':1,'Blog':1,'Facebook':1};
 
-function fit(){if(!root)return;var vw=document.documentElement.clientWidth;Z=vw/375;root.style.zoom=Z;if(menu){menu.style.zoom=Z;menu.style.height=(innerHeight/Z)+'px'}}
+function fit(){if(!root)return;var vw=document.documentElement.clientWidth;Z=vw/375;root.style.zoom=Z;var hc=q('[data-n="히어로 문구"]',root);if(hc){var hd=q('[data-n="M/헤더"]',root),sh=(window.visualViewport?Math.max(innerHeight,document.documentElement.clientHeight):innerHeight);if(!fit._h||Math.abs(sh-fit._h)>120)fit._h=sh;hc.style.height=Math.max(560,fit._h/Z-(hd?hd.offsetHeight:56))+'px';hc.style.flexShrink='0'}if(menu){menu.style.zoom=Z;menu.style.height=(innerHeight/Z)+'px'}}
 
 // ---------- full menu
 var menu=null,dim=null,curCat=0;
