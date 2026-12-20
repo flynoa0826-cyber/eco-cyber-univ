@@ -35,6 +35,7 @@ function buildMenu(){
  h+='<div class="mm-mem"><a class="ln" href="MEM-01.html">로그인<svg width="20" height="20" viewBox="0 -960 960 960" fill="#0B1F3A"><path d="M480-120v-80h280v-560H480v-80h280q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H480Zm-80-160-55-58 102-102H120v-80h327L345-622l55-58 200 200-200 200Z"/></svg></a><a class="gr" href="APP-01.html">입학 지원<svg width="20" height="20" viewBox="0 -960 960 960" fill="#fff"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a></div>';
  h+='<div class="mm-body"><div class="mm-d1">';nav.forEach(function(c,i){h+='<button type="button" data-i="'+i+'">'+c[0]+'</button>'});h+='</div><div class="mm-d2"></div></div>';
  h+='<div class="mm-chips">';CHIP.forEach(function(c){h+='<a href="'+(c[1]?c[1]+'.html':'#')+'"'+(c[2]?' class="hot"':'')+(c[1]?'':' data-toast="1"')+'>'+c[0]+'</a>'});h+='</div>';
+ h+='<div class="mm-links">';[['모집요강 보기','ADM-03'],['전형 일정 보기','ADM-04'],['샘플 강의 듣기',''],['등록금 안내','ADM-06'],['연혁 보기','ABT-05'],['홍보 영상 보기','PR-05']].forEach(function(c){h+='<a href="'+(c[1]?c[1]+'.html':'#')+'"'+(c[1]?'':' data-toast="1"')+'>'+c[0]+'<svg width="16" height="16" viewBox="0 -960 960 960" fill="#8B95A1"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></a>'});h+='</div>';
  menu.innerHTML=h;document.body.appendChild(menu);
  var d2=q('.mm-d2',menu);
  function show(i){curCat=i;qa('.mm-d1 button',menu).forEach(function(b,k){b.classList.toggle('on',k===i)});var c=nav[i];if(!c){d2.innerHTML='';return}
